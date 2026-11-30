@@ -41,13 +41,13 @@ a{color:inherit}img{display:block;max-width:100%}
 /* loader */
 #loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:1.4rem;transition:opacity .9s var(--ease),visibility .9s}
 #loader.done{opacity:0;visibility:hidden}
-.ld-m{display:flex;align-items:center;gap:.9rem;font:600 clamp(1.4rem,3vw,2rem)/1 var(--head);font-stretch:118%;letter-spacing:.2em;text-transform:uppercase}
+.ld-m{display:flex;align-items:center;gap:.7rem;font:600 clamp(1.4rem,3vw,2rem)/1 var(--head);font-stretch:125%;letter-spacing:.24em;text-transform:uppercase}
 .ld-t{width:min(240px,60vw);height:2px;background:var(--line);overflow:hidden}.ld-t i{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .35s linear}
 .ld-p{font:600 .7rem/1 var(--sans);letter-spacing:.18em;color:var(--mute);font-variant-numeric:tabular-nums}
 body.loading .hero *{animation-play-state:paused!important}
 /* header + mark */
-.mark{display:inline-flex;align-items:center;gap:.8rem;font:600 1.05rem/1 var(--head);font-stretch:118%;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
-.mk{width:18px;height:18px;background:linear-gradient(var(--acc),var(--acc)) top/100% 4px no-repeat,linear-gradient(var(--acc),var(--acc)) center/4px 100% no-repeat}
+.mark{display:inline-flex;align-items:center;gap:.7rem;font:600 1.05rem/1 var(--head);font-stretch:125%;letter-spacing:.24em;text-transform:uppercase;text-decoration:none}
+.mk{width:24px;height:24px;flex:none;background:linear-gradient(var(--acc),var(--acc)) top/100% 6px no-repeat,linear-gradient(var(--acc),var(--acc)) center/6px 100% no-repeat}
 header{position:fixed;inset:0 0 auto;z-index:40;height:72px;display:flex;align-items:center;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
 header.s{background:rgba(13,9,25,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
 header .wrap{width:100%;display:flex;justify-content:space-between;align-items:center;gap:2rem}
