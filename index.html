@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BMW Atelier | Commissioned Brand Vehicles</title>
-<meta name="description" content="A concept coachbuilding programme that turns a current BMW M flagship into a bespoke expression of your company's brand.">
+<title>BMW Atelier Concept | Ghaidak Portfolio</title>
+<meta name="description" content="A portfolio concept study by Ghaidak: a coachbuilding programme that turns a current BMW M flagship into a bespoke expression of a brand. Not affiliated with BMW AG.">
 <meta name="theme-color" content="#0b0c0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Inter+Tight:wght@400..600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0c0e; --surface: #121417; --ink: #eee9df; --mute: #a29e94; --dim: #6f6c65;
+    --bg: #0b0c0e; --surface: #121417; --ink: #eee9df; --mute: #a29e94; --dim: #8c887f;
     --line: rgba(238,233,223,.14); --accent: #8fb3e8;
     --display: "Newsreader", Georgia, "Times New Roman", serif;
     --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
@@ -20,25 +20,23 @@
     --p: 0;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: radial-gradient(120% 70% at 50% -10%, #171a1e 0%, var(--bg) 60%) fixed; color: var(--ink); font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
   .eyebrow { font: 500 .72rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
   .big { margin: 1.1rem 0 0; font: 300 clamp(2.5rem, 5.4vw, 5rem)/1 var(--display); letter-spacing: -.025em; }
   em { font-style: italic; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 2rem; background: var(--ink); color: var(--bg); text-decoration: none; font: 500 .9rem/1 var(--sans); border: 0; cursor: pointer; transition: background-color .35s var(--ease), color .35s var(--ease), transform .6s var(--ease); position: relative; overflow: hidden; }
-  .btn:hover { background: var(--accent); }
-  .btn:disabled { opacity: .6; cursor: default; }
-  .btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-  .btn-line:hover { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 
-  /* Film grain */
-  body::after { content: ""; position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: .06;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    animation: grain 1.2s steps(6) infinite; }
-  @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 2rem; background: var(--ink); color: var(--bg); text-decoration: none; font: 500 .9rem/1 var(--sans); border: 0; transition: background-color .35s var(--ease), color .35s var(--ease), transform .6s var(--ease); position: relative; overflow: hidden; }
+  .btn:hover { background: var(--accent); }
+  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform 1s var(--ease); pointer-events: none; }
+  .btn:hover::after { transform: translateX(120%); }
+
+  /* Static grain (no animation) */
+  body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .035;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
   /* Loader */
   #loader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.75rem; transition: opacity .9s var(--ease), visibility .9s; }
@@ -48,9 +46,7 @@
   .ld-track { width: min(260px, 60vw); height: 1px; background: var(--line); overflow: hidden; }
   .ld-track i { display: block; height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s linear; }
   .ld-pct { font: 500 .72rem/1 var(--sans); letter-spacing: .16em; color: var(--mute); font-variant-numeric: tabular-nums; }
-  body.loading .hero .w > span, body.loading .hero .kicker, body.loading .hero .row, body.loading .hero .fill { animation-play-state: paused !important; }
 
-  /* Scroll progress hairline */
   #progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 40; background: var(--accent); transform: scaleX(var(--p)); transform-origin: left; }
 
   /* Header */
@@ -59,8 +55,7 @@
   .mark { font: 400 1.4rem/1 var(--display); text-decoration: none; }
   .mark em { color: var(--mute); }
   nav.primary { display: none; gap: 2.5rem; }
-  nav.primary a { font-size: .88rem; color: var(--mute); text-decoration: none; transition: color .2s; }
-  nav.primary a { position: relative; }
+  nav.primary a { position: relative; font-size: .88rem; color: var(--mute); text-decoration: none; transition: color .2s; }
   nav.primary a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease); }
   nav.primary a:hover { color: var(--ink); }
   nav.primary a:hover::after { transform: scaleX(1); transform-origin: left; }
@@ -83,6 +78,7 @@
   .w > span { display: inline-block; transform: translateY(110%); animation: rise 1.3s var(--ease) forwards; animation-delay: calc(.3s + var(--i) * .12s); }
   @keyframes rise { to { transform: none; } }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .concept-tag { position: relative; z-index: 2; display: inline-block; margin: 1.6rem 0 0; padding: .55rem .9rem; border: 1px solid var(--line); font: 500 .7rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); background: rgba(11,12,14,.5); animation: fade 1.2s var(--ease) .9s both; }
   .row { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 2rem 3rem; align-items: flex-end; justify-content: space-between; margin-top: clamp(2.5rem, 7svh, 4.5rem); animation: fade 1.2s var(--ease) 1.2s both; }
   .row p { margin: 0; max-width: 40ch; color: #dcd7cb; font-size: clamp(1.02rem, 1.3vw, 1.18rem); text-shadow: 0 1px 18px rgba(0,0,0,.6); }
   .hero-meta { position: absolute; z-index: 2; right: var(--pad); top: calc(66px + 2.5rem); text-align: right; }
@@ -91,7 +87,9 @@
   @media (min-width: 900px) { .cue { display: block; } }
 
   /* Statement */
-  .intro { padding: clamp(7rem, 16vw, 13rem) 0; }
+  .intro { padding: clamp(7rem, 16vw, 13rem) 0; background:
+      radial-gradient(60% 70% at 88% 8%, rgba(143,179,232,.11), transparent 70%),
+      radial-gradient(45% 60% at 0% 100%, rgba(214,190,140,.06), transparent 70%); }
   .statement { margin: 0; font: 300 clamp(2.2rem, 5.4vw, 5rem)/1.08 var(--display); letter-spacing: -.02em; max-width: 22ch; }
   .sw { opacity: .14; }
   .intro .lede { margin: 2.5rem 0 0 auto; max-width: 46ch; color: var(--mute); font-size: clamp(1.02rem, 1.3vw, 1.18rem); }
@@ -99,7 +97,7 @@
   /* Chapters: pinned, scrubbed footage */
   .chapters { position: relative; height: 300vh; border-top: 1px solid var(--line); }
   .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(80% 90% at 60% 40%, #1a1d22 0%, #0e0f12 70%); }
-  .stage .fill { opacity: .85; }
+  .stage .fill { opacity: .85; transform: none; }
   .stage .scrim { background: linear-gradient(90deg, rgba(11,12,14,.92) 0%, rgba(11,12,14,.5) 55%, rgba(11,12,14,.25) 100%); }
   .stage .wrap { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
   .ch-stack { position: relative; width: min(560px, 100%); min-height: 330px; }
@@ -112,11 +110,26 @@
   .rail i { display: block; width: 2px; height: 46px; background: var(--line); transition: background-color .5s, height .5s var(--ease); }
   .stage[data-ch="0"] .rail i:nth-child(1), .stage[data-ch="1"] .rail i:nth-child(2), .stage[data-ch="2"] .rail i:nth-child(3) { background: var(--accent); height: 72px; }
 
-  /* Services */
-  section.std { padding: clamp(6rem, 13vw, 10rem) 0; border-top: 1px solid var(--line); }
+  /* Marquee */
+  .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.6rem 0; background: linear-gradient(90deg, #111316, #0d0f12 50%, #111316);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .mq { display: flex; width: max-content; animation: mq 42s linear infinite; }
+  .mq span { display: inline-flex; align-items: center; white-space: nowrap; font: 300 clamp(1.5rem, 3vw, 2.5rem)/1 var(--display); color: var(--mute); padding-right: 3rem; }
+  .mq span::after { content: ""; width: 7px; height: 7px; margin-left: 3rem; background: var(--accent); transform: rotate(45deg); }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  /* Sections */
+  section.std { padding: clamp(6rem, 13vw, 10rem) 0; border-top: 1px solid var(--line); background-image:
+      linear-gradient(rgba(238,233,223,.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(238,233,223,.032) 1px, transparent 1px),
+      linear-gradient(180deg, var(--bg) 0%, #0f1114 50%, var(--bg) 100%);
+    background-size: 96px 96px, 96px 96px, auto; }
   .svc { margin-top: 3.5rem; border-top: 1px solid var(--line); }
-  .svc-row { display: grid; gap: .8rem 2.5rem; padding: 2.2rem 0; border-bottom: 1px solid var(--line); transition: padding .5s var(--ease), background-color .5s; }
+  .svc-row { position: relative; overflow: hidden; display: grid; gap: .8rem 2.5rem; padding: 2.2rem 0; border-bottom: 1px solid var(--line); transition: padding .5s var(--ease); }
+  .svc-row::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease); }
   .svc-row:hover { padding-left: 1rem; }
+  .svc-row:hover::after { transform: scaleX(1); }
   @media (min-width: 900px) { .svc-row { grid-template-columns: 5rem 15rem 1fr; align-items: baseline; } }
   .svc-row .n { font: 300 1.2rem/1 var(--display); color: var(--accent); }
   .svc-row h3 { margin: 0; font: 400 1.6rem/1.2 var(--display); }
@@ -135,11 +148,6 @@
   .step h3 { margin: 1rem 0 .6rem; font: 400 1.7rem/1.2 var(--display); }
   .step p { margin: 0; color: var(--mute); max-width: 36ch; }
 
-  /* Quote */
-  .quote-sec { position: relative; overflow: hidden; padding: clamp(6rem, 13vw, 10rem) 0; background: var(--surface); border-top: 1px solid var(--line); }
-  .quote { position: relative; margin: 0; font: 300 italic clamp(2.1rem, 4.6vw, 4rem)/1.14 var(--display); max-width: 26ch; }
-  .quote-note { position: relative; margin-top: 2rem; color: var(--dim); font-size: .85rem; }
-
   /* FAQ */
   details { border-top: 1px solid var(--line); }
   details:last-child { border-bottom: 1px solid var(--line); }
@@ -150,38 +158,39 @@
   summary:hover { color: var(--accent); }
   details p { margin: 0 0 1.75rem; color: var(--mute); max-width: 62ch; }
 
-  /* Request */
-  .request { position: relative; overflow: hidden; border-top: 1px solid var(--line); padding: clamp(6rem, 13vw, 10rem) 0; }
-  .request::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(980px, 130vw); height: 560px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(143,179,232,.10), transparent); pointer-events: none; }
-  .request-grid { position: relative; display: grid; gap: 3.5rem; }
-  @media (min-width: 900px) { .request-grid { grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; } }
+  /* Closing CTA */
+  .contact { position: relative; overflow: hidden; border-top: 1px solid var(--line); padding: clamp(6rem, 13vw, 10rem) 0; background:
+      radial-gradient(60% 80% at 50% 0%, rgba(143,179,232,.08), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, #0d0f12 100%); }
+  .contact::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(980px, 130vw); height: 560px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(143,179,232,.10), transparent); pointer-events: none; }
+  .contact-inner { position: relative; max-width: 760px; }
   .lede { margin: 1.5rem 0 0; color: var(--mute); max-width: 46ch; }
-  form { display: grid; gap: 1.5rem; }
-  .field { display: grid; gap: .5rem; }
-  .field label { font: 500 .7rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
-  .field input, .field select { font: 400 1.1rem/1.4 var(--sans); color: var(--ink); background: transparent; width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .85rem 0; appearance: none; }
-  .field select { background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%); background-position: calc(100% - 10px) 55%, calc(100% - 5px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
-  .field select option { background: var(--surface); color: var(--ink); }
-  .field input::placeholder { color: var(--dim); }
-  .field input:focus, .field select:focus { outline: none; border-bottom-color: var(--accent); }
-  .field .bad { border-bottom-color: #d98b7a; }
-  .form-note { margin: 0; font-size: .8rem; color: var(--mute); }
-  .success { display: none; margin: 0; color: var(--accent); }
-  .hp { position: absolute; left: -9999px; }
+  .contact .btn { margin-top: 2.5rem; }
 
-  footer { padding: 3rem 0; border-top: 1px solid var(--line); }
+  footer { padding: 3rem 0; border-top: 1px solid var(--line); background: linear-gradient(180deg, var(--bg) 0%, #08090a 100%); }
   .foot { display: flex; flex-direction: column; gap: 1.5rem; justify-content: space-between; }
   @media (min-width: 900px) { .foot { flex-direction: row; align-items: center; } }
   .foot nav { display: flex; gap: 1.5rem; }
   .foot a { color: var(--mute); text-decoration: none; font-size: .88rem; }
   .foot a:hover { color: var(--ink); }
-  .foot small { color: var(--mute); font-size: .8rem; max-width: 46ch; }
+  .foot small { color: var(--dim); font-size: .8rem; max-width: 52ch; }
 
   /* Reveal */
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
   .reveal.in { opacity: 1; transform: none; }
+  .split .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+  .split .word > span { display: inline-block; transform: translateY(105%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--i) * 60ms); }
+  .split.in .word > span { transform: none; }
 
-  /* Mobile: stage copy at the bottom, rail hidden */
+  /* Custom cursor (fine pointers only) */
+  .cursor, .cursor-ring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 90; border-radius: 50%; }
+  .cursor { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--ink); }
+  .cursor-ring { width: 42px; height: 42px; margin: -21px 0 0 -21px; border: 1px solid rgba(238,233,223,.5); transition: width .45s var(--ease), height .45s var(--ease), margin .45s var(--ease), border-color .3s, background-color .3s; }
+  .cursor-ring.hot { width: 74px; height: 74px; margin: -37px 0 0 -37px; border-color: var(--accent); background: rgba(143,179,232,.08); }
+  body.custom, body.custom * { cursor: none !important; }
+  @media (hover: none), (pointer: coarse) { .cursor, .cursor-ring { display: none; } }
+
+  /* Mobile */
   @media (max-width: 899px) {
     .stage .wrap { align-items: flex-end; padding-bottom: 3rem; }
     .stage .scrim { background: linear-gradient(0deg, rgba(11,12,14,.95) 0%, rgba(11,12,14,.5) 50%, rgba(11,12,14,.2) 100%); }
@@ -191,69 +200,23 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    body::after, .kicker, .row, .w > span { animation: none !important; }
+    body::after, .kicker, .row, .w > span, .concept-tag, .mq { animation: none !important; }
     .w > span { transform: none; }
-    .kicker, .row, .fill { opacity: 1; }
-    .fill { transition: none; }
+    .kicker, .row, .concept-tag, .fill { opacity: 1; }
+    .fill { transition: none; transform: none !important; }
     .chapters { height: auto; }
     .stage { position: relative; height: auto; padding: 6rem 0; }
     .ch-stack { position: relative; min-height: 0; }
     .ch { position: relative; opacity: 1; transform: none; margin-bottom: 3rem; }
     .rail { display: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
+    .split .word > span { transform: none !important; transition: none; }
     .btn, summary::after { transition: none; }
     .sw { opacity: 1 !important; }
   }
-  /* Motion layer */
-  .stage .fill { transform: none; }
-  .marquee { overflow: hidden; border-bottom: 1px solid var(--line); padding: 1.6rem 0; background: var(--surface); }
-  .mq { display: flex; width: max-content; animation: mq 42s linear infinite; }
-  .mq span { display: inline-flex; align-items: center; white-space: nowrap; font: 300 clamp(1.5rem, 3vw, 2.5rem)/1 var(--display); color: var(--mute); padding-right: 3rem; }
-  .mq span::after { content: ""; width: 7px; height: 7px; margin-left: 3rem; background: var(--accent); transform: rotate(45deg); }
-  @keyframes mq { to { transform: translateX(-50%); } }
-  .split .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
-  .split .word > span { display: inline-block; transform: translateY(105%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--i) * 60ms); }
-  .split.in .word > span { transform: none; }
-  .svc-row { overflow: hidden; }
-  .svc-row::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease); }
-  .svc-row { position: relative; }
-  .svc-row:hover::after { transform: scaleX(1); }
-  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform 1s var(--ease); pointer-events: none; }
-  .btn:hover::after { transform: translateX(120%); }
-  .cursor, .cursor-ring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 90; border-radius: 50%; }
-  .cursor { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--ink); }
-  .cursor-ring { width: 42px; height: 42px; margin: -21px 0 0 -21px; border: 1px solid rgba(238,233,223,.5); transition: width .45s var(--ease), height .45s var(--ease), margin .45s var(--ease), border-color .3s, background-color .3s; }
-  .cursor-ring.hot { width: 74px; height: 74px; margin: -37px 0 0 -37px; border-color: var(--accent); background: rgba(143,179,232,.08); }
-  body.custom, body.custom * { cursor: none !important; }
-  @media (hover: none), (pointer: coarse) { .cursor, .cursor-ring { display: none; } }
-  @media (prefers-reduced-motion: reduce) {
-    .mq { animation: none; }
-    .split .word > span { transform: none !important; transition: none; }
-    .fill { transform: none !important; }
-  }
-  /* Atmosphere: layered gradients and a faint drafting grid behind the sections */
-  body { background: radial-gradient(120% 70% at 50% -10%, #171a1e 0%, var(--bg) 60%) fixed; }
-  .intro { background:
-      radial-gradient(60% 70% at 88% 8%, rgba(143,179,232,.11), transparent 70%),
-      radial-gradient(45% 60% at 0% 100%, rgba(214,190,140,.06), transparent 70%); }
-  .std { background-image:
-      linear-gradient(rgba(238,233,223,.032) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(238,233,223,.032) 1px, transparent 1px),
-      linear-gradient(180deg, var(--bg) 0%, #0f1114 50%, var(--bg) 100%);
-    background-size: 96px 96px, 96px 96px, auto; }
-  .marquee { background: linear-gradient(90deg, #111316, #0d0f12 50%, #111316);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-  .quote-sec { background:
-      radial-gradient(70% 90% at 12% 50%, rgba(143,179,232,.09), transparent 70%),
-      linear-gradient(180deg, #121417 0%, var(--bg) 100%); }
-  .request { background:
-      radial-gradient(60% 80% at 50% 0%, rgba(143,179,232,.08), transparent 70%),
-      linear-gradient(180deg, var(--bg) 0%, #0d0f12 100%); }
-  footer { background: linear-gradient(180deg, var(--bg) 0%, #08090a 100%); }
 </style>
 </head>
-<body class="loading">
+<body>
 
 <div id="loader" role="status" aria-live="polite">
   <div class="ld-mark">BMW <em>Atelier</em></div>
@@ -268,9 +231,9 @@
     <nav class="primary" aria-label="Primary">
       <a href="#chapters">Anatomy</a>
       <a href="#process">Process</a>
-      <a href="#questions">Questions</a>
+      <a href="#about">About</a>
     </nav>
-    <a class="btn" href="#request">Request consultation</a>
+    <a class="btn" href="https://ghaidak.com" rel="noopener">Visit ghaidak.com</a>
   </div>
 </header>
 
@@ -279,43 +242,44 @@
   <section class="hero" aria-label="Introduction">
     <video class="fill" data-video muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="scrim"></div>
-    <div class="hero-meta" aria-hidden="true"><span>Concept Nº 001</span><span>Munich, by commission</span></div>
+    <div class="hero-meta" aria-hidden="true"><span>Portfolio concept Nº 001</span><span>By Ghaidak</span></div>
     <div class="wrap hero-inner">
-      <p class="kicker eyebrow">Commissioned brand vehicles</p>
+      <p class="kicker eyebrow">Coachbuilding concept</p>
       <h1>
         <span class="w" style="--i:0"><span>Your company,</span></span>
         <span class="w" style="--i:1"><span><em>specified</em> to the</span></span>
         <span class="w" style="--i:2"><span>millimetre.</span></span>
       </h1>
+      <p class="concept-tag">Portfolio concept study · Not affiliated with or endorsed by BMW AG</p>
       <div class="wrap row" style="padding:0">
-        <p>BMW Atelier is a concept coachbuilding programme. We start from a current BMW M flagship and commission the interior, finish and insignia around your brand.</p>
-        <a class="btn" href="#request">Start a commission</a>
+        <p>BMW Atelier is a design concept by Ghaidak. It starts from a current BMW M flagship and reimagines the interior, finish and insignia around a brand's identity.</p>
+        <a class="btn" href="https://ghaidak.com" rel="noopener">Visit ghaidak.com</a>
       </div>
     </div>
     <a class="cue" href="#manifesto">Scroll</a>
   </section>
 
   <div class="marquee" aria-hidden="true"><div class="mq">
-    <span>Merino leather</span><span>Titanium insignia</span><span>Colour-matched light</span><span>Written warranty</span><span>Bespoke stitching</span>
-    <span>Merino leather</span><span>Titanium insignia</span><span>Colour-matched light</span><span>Written warranty</span><span>Bespoke stitching</span>
+    <span>Merino leather</span><span>Titanium insignia</span><span>Colour-matched light</span><span>Warranty check</span><span>Bespoke stitching</span>
+    <span>Merino leather</span><span>Titanium insignia</span><span>Colour-matched light</span><span>Warranty check</span><span>Bespoke stitching</span>
   </div></div>
 
   <section class="intro" id="manifesto">
     <div class="wrap">
       <p class="statement" id="statement">A flagship is the one thing you use every day that nobody else has specified for you.</p>
-      <p class="lede reveal">Off-the-shelf luxury reads as anonymous from the driver's seat. A commissioned vehicle carries your identity in the materials you touch, the light you see and the marks on the body.</p>
+      <p class="lede reveal">Off-the-shelf luxury reads as anonymous from the driver's seat. A commissioned vehicle carries identity in the materials you touch, the light you see and the marks on the body.</p>
     </div>
   </section>
 
-  <section class="chapters" id="chapters" aria-label="Anatomy of a commission">
+  <section class="chapters" id="chapters" aria-label="Anatomy of the concept">
     <div class="stage" data-ch="0">
       <video class="fill" data-video muted playsinline preload="auto" aria-hidden="true"></video>
       <div class="scrim"></div>
       <div class="wrap">
         <div class="ch-stack">
-          <div class="ch ch-0"><span class="num">01</span><h2>The cabin, <em>your way.</em></h2><p>Merino leather and stitching matched to your brand's colour values. Ambient light tuned to the same palette, so the interior reads as yours from the first step inside.</p></div>
-          <div class="ch ch-1"><span class="num">02</span><h2>Marks, <em>in metal.</em></h2><p>Your insignia crafted in titanium and set into the body at the front and the rear, in the exact finish your guidelines specify.</p></div>
-          <div class="ch ch-2"><span class="num">03</span><h2>Coverage, <em>in writing.</em></h2><p>Before any work begins, we confirm in writing how each modification affects your BMW warranty, under BMW AG's published terms.</p></div>
+          <div class="ch ch-0"><span class="num">01</span><h2>The cabin, <em>your way.</em></h2><p>Merino leather and stitching matched to a brand's colour values. Ambient light tuned to the same palette, so the interior reads as the brand from the first step inside.</p></div>
+          <div class="ch ch-1"><span class="num">02</span><h2>Marks, <em>in metal.</em></h2><p>An insignia crafted in titanium and set into the body at the front and rear, in the finish the brand guidelines specify.</p></div>
+          <div class="ch ch-2"><span class="num">03</span><h2>Coverage, <em>in writing.</em></h2><p>In a real commission, each modification would be checked against factory warranty terms in writing before any work begins.</p></div>
         </div>
       </div>
       <div class="rail" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -324,64 +288,44 @@
 
   <section class="std" id="services">
     <div class="wrap">
-      <div class="reveal"><span class="eyebrow">Services</span><h2 class="big">Three things, done properly.</h2></div>
+      <div class="reveal"><span class="eyebrow">Scope</span><h2 class="big">What the concept covers.</h2></div>
       <div class="svc">
-        <div class="svc-row reveal"><span class="n">01</span><h3>Platform baseline</h3><p>We begin with a current BMW M model. Powertrain and chassis stay as the factory built them, so the engineering you chose remains intact.</p></div>
-        <div class="svc-row reveal"><span class="n">02</span><h3>Brand interior</h3><p>Your identity expressed in Merino leather, stitching, trim and ambient light, matched to the colour values in your brand guidelines.</p></div>
-        <div class="svc-row reveal"><span class="n">03</span><h3>Warranty confirmation</h3><p>Before work starts, we confirm in writing how each modification affects your BMW warranty coverage, under BMW AG's published terms.</p></div>
+        <div class="svc-row reveal"><span class="n">01</span><h3>Platform baseline</h3><p>The concept starts from a current BMW M model. Powertrain and chassis stay as the factory built them, so the engineering remains intact.</p></div>
+        <div class="svc-row reveal"><span class="n">02</span><h3>Brand interior</h3><p>Identity expressed in Merino leather, stitching, trim and ambient light, matched to a set of brand colour values.</p></div>
+        <div class="svc-row reveal"><span class="n">03</span><h3>Warranty consideration</h3><p>Every modification is checked against factory warranty terms in writing before work begins. Shown here as a design step, not a commercial promise.</p></div>
       </div>
     </div>
   </section>
 
   <section class="std" id="process">
     <div class="wrap">
-      <div class="reveal"><span class="eyebrow">Process</span><h2 class="big">From brief to driveway.</h2></div>
+      <div class="reveal"><span class="eyebrow">Process</span><h2 class="big">From brief to delivery.</h2></div>
       <ol class="timeline" id="timeline">
-        <li class="step reveal"><span class="when">Stage one</span><h3>Consultation</h3><p>We review your brand guidelines with your leadership team and agree the brief in writing.</p></li>
-        <li class="step reveal"><span class="when">Stage two</span><h3>Digital rendition</h3><p>You approve materials and colours on photorealistic renders before anything is cut or dyed.</p></li>
-        <li class="step reveal"><span class="when">Stage three</span><h3>Build</h3><p>Your vehicle enters production. Typical build time is 12 to 16 weeks, confirmed per commission.</p></li>
+        <li class="step reveal"><span class="when">Stage one</span><h3>Brief</h3><p>Brand guidelines are reviewed and the brief is agreed in writing with the client.</p></li>
+        <li class="step reveal"><span class="when">Stage two</span><h3>Digital rendition</h3><p>Materials and colours are approved on photorealistic renders before anything is cut or dyed.</p></li>
+        <li class="step reveal"><span class="when">Stage three</span><h3>Build</h3><p>The concept schedules a build of 12 to 16 weeks, the timeline used for this study.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="quote-sec">
-    <div class="wrap">
-      <p class="quote reveal">"Our headquarters took years to design. The car I drive every day should carry the same care."</p>
-      <p class="quote-note reveal">Placeholder for a client quote. Replace with a real, approved testimonial before launch.</p>
-    </div>
-  </section>
-
-  <section class="std" id="questions">
+  <section class="std" id="about">
     <div class="wrap" style="max-width:980px">
-      <div class="reveal"><span class="eyebrow">Questions</span><h2 class="big">Answers before you ask.</h2></div>
+      <div class="reveal"><span class="eyebrow">About this concept</span><h2 class="big">Answers before you ask.</h2></div>
       <div style="margin-top:3rem">
-        <details class="reveal"><summary>Does this affect my factory warranty?</summary><p>We confirm warranty coverage in writing for each commission, before work begins, and align every modification with BMW AG's published terms.</p></details>
-        <details class="reveal"><summary>Can you match our brand colours?</summary><p>Yes. Send your brand guidelines with hex or Pantone values, and we match stitching, trim and lighting as closely as the available materials allow. Your approval on the digital rendition comes before any work starts.</p></details>
-        <details class="reveal"><summary>What does a commission cost?</summary><p>Cost depends on the base vehicle, the materials and the scope of engineering work. We quote each commission after consultation. A deposit is due when you approve the digital rendition; terms are set out in your proposal.</p></details>
+        <details class="reveal"><summary>Is this a real BMW offer?</summary><p>No. BMW Atelier is a portfolio concept study by Ghaidak. It is not affiliated with, sponsored by or endorsed by BMW AG, and it is not an offer for sale.</p></details>
+        <details class="reveal"><summary>Who made this?</summary><p>The concept was designed by Ghaidak as a portfolio piece. More of the work is at ghaidak.com.</p></details>
+        <details class="reveal"><summary>Can this approach be used for a real brand?</summary><p>The method shown here, from brief to render to build, can be adapted to a real brand's identity. To discuss a project, visit ghaidak.com.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="request" id="request">
-    <div class="wrap request-grid">
-      <div class="reveal">
-        <span class="eyebrow">Request</span>
-        <h2 class="big">Start with a conversation.</h2>
-        <p class="lede">Commissions are limited each calendar year. Tell us who you are and which model you have in mind, and we will reply within two working days.</p>
-      </div>
-      <div class="reveal">
-        <form id="request-form" novalidate>
-          <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe"></div>
-          <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com"></div>
-          <div class="field"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" required placeholder="Company name"></div>
-          <div class="field"><label for="model">Model of interest</label>
-            <select id="model" name="model"><option value="">Not sure yet</option><option>BMW M3</option><option>BMW M5</option><option>BMW M8</option><option>BMW X5 M</option></select>
-          </div>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit">Request consultation</button>
-          <p class="form-note">We use your details only to reply to this request.</p>
-          <p class="success" role="status" id="success">Thank you. We will reply within two working days.</p>
-        </form>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-inner reveal">
+        <span class="eyebrow">Next</span>
+        <h2 class="big">Like what you see?</h2>
+        <p class="lede">This is one piece from my portfolio. See more work, and get in touch, at ghaidak.com.</p>
+        <a class="btn" href="https://ghaidak.com" rel="noopener">Visit ghaidak.com</a>
       </div>
     </div>
   </section>
@@ -391,14 +335,13 @@
 <footer>
   <div class="wrap foot">
     <span class="mark">BMW <em>Atelier</em></span>
-    <nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a></nav>
-    <small>Concept only. BMW Atelier is not affiliated with or endorsed by BMW AG.</small>
+    <nav aria-label="Site"><a href="https://ghaidak.com" rel="noopener">ghaidak.com</a></nav>
+    <small>Portfolio concept study by Ghaidak. Not affiliated with, sponsored by or endorsed by BMW AG. BMW and related names are trademarks of their owners.</small>
   </div>
 </footer>
 
 <script>
   (function () {
-    // One path for the video. Keep the assets folder beside this file.
     var VIDEO_SRC = 'assets/videos/video.mp4';
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
@@ -411,7 +354,7 @@
     var timeline = document.getElementById('timeline');
     var st = document.getElementById('statement');
 
-    // Split the statement into words for scroll-lit reveal
+    // Split statement into words for scroll-lit reveal
     var words = st.textContent.trim().split(/\s+/);
     st.innerHTML = words.map(function (w) { return '<span class="sw">' + w + '</span>'; }).join(' ');
     var sw = st.querySelectorAll('.sw');
@@ -423,9 +366,9 @@
     });
     heroVideo.addEventListener('playing', function () { heroEl.classList.add('has-video'); });
     scrub.addEventListener('loadeddata', function () { try { scrub.currentTime = 0.01; } catch (e) {} });
-    if (reduce) { heroVideo.pause(); document.querySelectorAll('video[data-video]').forEach(function (v) { v.pause(); }); }
+    if (reduce) { document.querySelectorAll('video[data-video]').forEach(function (v) { v.pause(); }); }
 
-    // Loader: follows the hero video's buffering, with a time limit
+    // Loader: follows hero buffering, with a 4-second ceiling
     var loader = document.getElementById('loader');
     var ldBar = document.getElementById('ld-bar');
     var ldPct = document.getElementById('ld-pct');
@@ -443,10 +386,10 @@
     });
     heroVideo.addEventListener('canplay', finishLoad);
     heroVideo.addEventListener('error', finishLoad);
-    setTimeout(finishLoad, 9000);
+    setTimeout(finishLoad, 4000);
     if (reduce) finishLoad();
 
-    // Scroll-linked: progress hairline, statement, chapters, timeline
+    // Scroll-linked effects
     var ticking = false;
     function update() {
       ticking = false;
@@ -471,9 +414,10 @@
         var cr = chapters.getBoundingClientRect();
         var cp = clamp(-cr.top / (chapters.offsetHeight - vh));
         stage.dataset.ch = String(Math.min(2, Math.floor(cp * 3)));
+        // Seek only on meaningful change to limit decoder work
         if (scrub.readyState >= 1 && scrub.duration) {
           var t = cp * scrub.duration;
-          if (Math.abs(scrub.currentTime - t) > 0.04) scrub.currentTime = t;
+          if (Math.abs(scrub.currentTime - t) > 0.08) scrub.currentTime = t;
         }
       }
 
@@ -485,7 +429,7 @@
     window.addEventListener('resize', onScroll);
     update();
 
-    // Reveal on scroll
+    // Split headings and reveal on scroll
     document.querySelectorAll('h2.big').forEach(function (h) {
       var label = h.textContent.trim();
       h.setAttribute('aria-label', label);
@@ -504,6 +448,7 @@
       items.forEach(function (el) { io.observe(el); });
     }
 
+    // Custom cursor: fine pointers only, and never over native text inputs
     if (window.matchMedia('(pointer: fine)').matches && !reduce) {
       var dot = document.createElement('div'); dot.className = 'cursor';
       var ring = document.createElement('div'); ring.className = 'cursor-ring';
@@ -519,7 +464,7 @@
         ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
         requestAnimationFrame(follow);
       })();
-      document.querySelectorAll('a, button, summary, .svc-row').forEach(function (el) {
+      document.querySelectorAll('a, summary, .svc-row').forEach(function (el) {
         el.addEventListener('pointerenter', function () { ring.classList.add('hot'); });
         el.addEventListener('pointerleave', function () { ring.classList.remove('hot'); });
       });
@@ -531,22 +476,6 @@
         b.addEventListener('pointerleave', function () { b.style.transform = ''; });
       });
     }
-
-    // Request form (wire the endpoint before launch)
-    var form = document.getElementById('request-form');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (form.website.value) return;
-      var first = null;
-      form.querySelectorAll('[required]').forEach(function (f) {
-        var ok = f.value.trim() && (f.type !== 'email' || f.checkValidity());
-        f.classList.toggle('bad', !ok);
-        if (!ok && !first) first = f;
-      });
-      if (first) { first.focus(); return; }
-      document.getElementById('success').style.display = 'block';
-      form.querySelector('button').disabled = true;
-    });
   })();
 </script>
 </body>
