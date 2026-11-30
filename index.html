@@ -232,6 +232,46 @@
   .foot-nav a:hover, .foot-links a:hover { color: var(--ink); }
   .foot-legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .foot-legal small { display: block; max-width: 90ch; color: var(--dim); font-size: .78rem; line-height: 1.6; }
+  /* ===== Polish layer ===== */
+  .big { font-size: clamp(2.8rem, 6.4vw, 6.2rem); letter-spacing: -.032em; }
+  .statement { font-size: clamp(2.4rem, 6vw, 5.8rem); }
+  .ch h2 { font-size: clamp(2.4rem, 5vw, 4.6rem); }
+
+  .row::before { content: ""; position: absolute; top: -2.25rem; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, var(--accent), var(--line) 70%); transform-origin: left; transform: scaleX(0); animation: hline 1.8s var(--ease) 1.6s forwards; }
+  @keyframes hline { to { transform: scaleX(1); } }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(180deg, transparent, var(--bg)); z-index: 4; pointer-events: none; }
+
+  .stage .fill { transition: transform 1.6s var(--ease), opacity 1s; }
+  .stage[data-ch="0"] .fill { transform: scale(1.1) translate(-3%, 0); }
+  .stage[data-ch="1"] .fill { transform: scale(1.22) translate(4%, -3%); }
+  .stage[data-ch="2"] .fill { transform: scale(1.02); }
+
+  .specs { position: relative; padding: clamp(4rem, 8vw, 6rem) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: radial-gradient(60% 120% at 50% 0%, rgba(143,179,232,.07), transparent 70%), var(--surface); }
+  .specs-grid { display: grid; gap: 2.75rem 2rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 900px) { .specs-grid { grid-template-columns: repeat(4, 1fr); } }
+  .sv { display: block; font: 300 clamp(3.5rem, 7vw, 6.5rem)/1 var(--display); letter-spacing: -.03em; }
+  .spec .sv::after { content: ""; display: block; width: 36px; height: 1px; background: var(--accent); margin: 1.2rem 0 1rem; }
+  .sl { display: block; max-width: 22ch; color: var(--mute); font-size: .92rem; }
+
+  #process { background-color: #e8e3d6; background-image: linear-gradient(rgba(11,12,14,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(11,12,14,.05) 1px, transparent 1px); background-size: 96px 96px; color: #0b0c0e; border-top-color: rgba(11,12,14,.14); }
+  #process .eyebrow, #process .step p { color: #55534d; }
+  #process .big, #process .step h3 { color: #0b0c0e; }
+  #process .step .when { color: #3d5f99; }
+  #process .step::before { background: #e8e3d6; border-color: #3d5f99; }
+  #process .timeline::before { background: rgba(11,12,14,.16); }
+  #process .timeline::after { background: #3d5f99; }
+
+  summary { transition: color .2s, padding .5s var(--ease); }
+  summary:hover { padding-left: .6rem; }
+  details[open] { background: linear-gradient(90deg, rgba(143,179,232,.05), transparent 70%); }
+
+  nav.primary a.on { color: var(--ink); }
+  nav.primary a.on::after { transform: scaleX(1); transform-origin: left; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row::before { animation: none; transform: none; }
+    .hero::after { display: none; }
+  }
 </style>
 <noscript><style>
   #loader { display: none !important; }
@@ -341,6 +381,15 @@
     </div>
   </section>
 
+  <section class="specs" aria-label="At a glance">
+    <div class="wrap specs-grid">
+      <div class="spec reveal"><span class="sv"><span data-count="3">3</span></span><span class="sl">stages, from brief to delivery</span></div>
+      <div class="spec reveal"><span class="sv"><span data-count="1">1</span></span><span class="sl">render approved before any cutting begins</span></div>
+      <div class="spec reveal"><span class="sv"><span data-count="16">16</span></span><span class="sl">weeks, the upper end of a typical build</span></div>
+      <div class="spec reveal"><span class="sv"><span data-count="0">0</span></span><span class="sl">work started before warranty terms are confirmed</span></div>
+    </div>
+  </section>
+
   <section class="contact" id="contact">
     <div class="wrap">
       <div class="contact-inner reveal">
@@ -378,7 +427,7 @@
 
 <script>
   (function () {
-    var VIDEO_SRC = 'assets/videos/video.mp4';
+    var VIDEO_SRC = 'video.mp4';
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
 
@@ -482,6 +531,40 @@
         entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
       items.forEach(function (el) { io.observe(el); });
+    }
+
+    if (!reduce && 'IntersectionObserver' in window) {
+      var counter = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          counter.unobserve(e.target);
+          var el = e.target, to = parseFloat(el.dataset.count), start = null;
+          function step(now) {
+            if (start === null) start = now;
+            var k = clamp((now - start) / 1400);
+            el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+            if (k < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll('[data-count]').forEach(function (el) { counter.observe(el); });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var navFor = { chapters: 'Anatomy', process: 'Process', about: 'About', contact: 'Contact' };
+      var navIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          document.querySelectorAll('nav.primary a').forEach(function (a) {
+            a.classList.toggle('on', a.textContent.trim() === navFor[e.target.id]);
+          });
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      Object.keys(navFor).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) navIo.observe(el);
+      });
     }
 
     // Custom cursor: fine pointers only, and never over native text inputs
