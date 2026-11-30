@@ -11,12 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Inter+Tight:wght@400..600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0c0e; --surface: #131518; --ink: #eee9df; --mute: #a29e94; --dim: #6f6c65;
-    --line: rgba(238,233,223,.14); --accent: #8fb3e8; --warm: #f1e3c2;
+    --bg: #0b0c0e; --surface: #121417; --ink: #eee9df; --mute: #a29e94; --dim: #6f6c65;
+    --line: rgba(238,233,223,.14); --accent: #8fb3e8;
     --display: "Newsreader", Georgia, "Times New Roman", serif;
     --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-    --pad: clamp(1.25rem, 4vw, 3.5rem);
+    --pad: clamp(1.25rem, 4vw, 3.75rem);
     --ease: cubic-bezier(.2,.7,.1,1);
+    --p: 0;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -24,149 +25,122 @@
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
-  .eyebrow { font: 500 .75rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.75rem; background: var(--ink); color: var(--bg); text-decoration: none; font: 500 .9rem/1 var(--sans); border: 0; cursor: pointer; transition: background-color .3s var(--ease), color .3s var(--ease), box-shadow .3s; }
+  .eyebrow { font: 500 .72rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+  .big { margin: 1.1rem 0 0; font: 300 clamp(2.5rem, 5.4vw, 5rem)/1 var(--display); letter-spacing: -.025em; }
+  em { font-style: italic; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 2rem; background: var(--ink); color: var(--bg); text-decoration: none; font: 500 .9rem/1 var(--sans); border: 0; cursor: pointer; transition: background-color .35s var(--ease), color .35s var(--ease); }
   .btn:hover { background: var(--accent); }
-  .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-  .btn-ghost:hover { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .btn-line:hover { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 
-  /* Real footage. If the video fails to load, the drawn car stays as the fallback. */
-  .hero-video, .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-  .hero-video { z-index: 0; opacity: 0; filter: contrast(1.08) brightness(.68); transition: opacity 1.6s var(--ease); }
-  @media (min-width: 900px) {
-    .hero-video, .bg-video { object-fit: contain; background: #000; }
-  }
-  .hero.has-video .hero-video { opacity: 1; }
-  .hero.has-video .car, .hero.has-video .car-ground { display: none; }
-  .bg-video { z-index: 0; opacity: .45; filter: grayscale(.3) brightness(.7); }
-  .shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(11,12,14,.92) 0%, rgba(11,12,14,.6) 45%, rgba(11,12,14,.25) 100%); }
-  .hero .shade {
-    background:
-      linear-gradient(90deg, rgba(11,12,14,.94) 0%, rgba(11,12,14,.78) 38%, rgba(11,12,14,.25) 70%, rgba(11,12,14,.45) 100%),
-      linear-gradient(0deg, rgba(11,12,14,.9) 0%, rgba(11,12,14,0) 42%),
-      linear-gradient(180deg, rgba(11,12,14,.75) 0%, rgba(11,12,14,0) 22%);
-  }
-  header:not(.solid) { background: linear-gradient(180deg, rgba(11,12,14,.85), rgba(11,12,14,0)); }
-  .quote-sec, .request { position: relative; overflow: hidden; }
-  .quote-sec > .wrap, .request > .wrap, .stage > .wrap { position: relative; z-index: 2; }
-  .stage.has-video .stage-car svg { display: none; }
+  /* Film grain */
+  body::after { content: ""; position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: .06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain 1.2s steps(6) infinite; }
+  @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
 
-  /* Loading screen: shows real buffering progress of the hero video */
+  /* Loader */
   #loader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.75rem; transition: opacity .9s var(--ease), visibility .9s; }
   #loader.done { opacity: 0; visibility: hidden; }
-  .ld-mark { font: 300 clamp(1.6rem, 3vw, 2.2rem)/1 var(--display); letter-spacing: -.01em; }
+  .ld-mark { font: 300 clamp(1.6rem, 3vw, 2.2rem)/1 var(--display); }
   .ld-mark em { color: var(--mute); }
   .ld-track { width: min(260px, 60vw); height: 1px; background: var(--line); overflow: hidden; }
   .ld-track i { display: block; height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s linear; }
   .ld-pct { font: 500 .72rem/1 var(--sans); letter-spacing: .16em; color: var(--mute); font-variant-numeric: tabular-nums; }
-  body.loading .hero *, body.loading .lb { animation-play-state: paused !important; }
-  @media (min-width: 900px) { .stage .wrap { grid-template-columns: 1fr; } .ch-text { max-width: 560px; } }
+  body.loading .hero .w > span, body.loading .hero .kicker, body.loading .hero .row, body.loading .hero .fill { animation-play-state: paused !important; }
 
-  /* Film grain over the whole page */
-  body::after {
-    content: ""; position: fixed; inset: -50%; z-index: 50; pointer-events: none; opacity: .07;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    animation: grain 1.2s steps(6) infinite;
-  }
-  @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+  /* Scroll progress hairline */
+  #progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 40; background: var(--accent); transform: scaleX(var(--p)); transform-origin: left; }
 
   /* Header */
-  header { position: fixed; inset: 0 0 auto; z-index: 20; height: 68px; display: flex; align-items: center; transition: background-color .4s, border-color .4s; border-bottom: 1px solid transparent; }
-  header.solid { background: rgba(11,12,14,.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--line); }
+  header { position: fixed; inset: 0 0 auto; z-index: 30; height: 66px; display: flex; align-items: center; background: rgba(11,12,14,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
   header .wrap { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
   .mark { font: 400 1.4rem/1 var(--display); text-decoration: none; }
   .mark em { color: var(--mute); }
-  nav.primary { display: none; gap: 2.25rem; }
-  nav.primary a { font-size: .9rem; color: var(--mute); text-decoration: none; transition: color .2s; }
+  nav.primary { display: none; gap: 2.5rem; }
+  nav.primary a { font-size: .88rem; color: var(--mute); text-decoration: none; transition: color .2s; }
   nav.primary a:hover { color: var(--ink); }
-  header .btn { min-height: 44px; padding: 0 1.1rem; font-size: .82rem; }
+  header .btn { min-height: 42px; padding: 0 1.2rem; font-size: .82rem; }
   @media (min-width: 900px) { nav.primary { display: flex; } }
 
-  /* HERO: letterboxed cinematic frame. Copy sits in the flow, clear of the letterbox bars. */
-  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: calc(11svh + 5.5rem) 0 calc(11svh + 1.5rem); overflow: hidden; background: radial-gradient(120% 80% at 70% 60%, #1a1d22 0%, var(--bg) 60%); }
-  .lb { position: absolute; left: 0; right: 0; height: 11svh; background: #000; z-index: 5; animation: lb 1.6s var(--ease) .1s both; }
-  .lb.top { top: 0; transform-origin: top; }
-  .lb.bot { bottom: 0; transform-origin: bottom; }
-  @keyframes lb { from { transform: scaleY(1); } to { transform: scaleY(0); } }
-  .hero-top { position: relative; z-index: 3; }
-  h1 { margin: 1.25rem 0 0; font: 300 clamp(2.8rem, 6.2vw, 5.8rem)/.96 var(--display); letter-spacing: -.025em; max-width: 14ch; text-shadow: 0 2px 40px rgba(0,0,0,.45); }
-  h1 em { font-style: italic; color: #d4cec1; }
-  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
-  .w > span { display: inline-block; transform: translateY(105%); animation: rise 1.3s var(--ease) forwards; animation-delay: calc(.35s + var(--i) * .09s); }
+  /* Hero */
+  .hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 clamp(2.5rem, 7svh, 5rem); background: radial-gradient(120% 90% at 70% 40%, #1b1e23 0%, var(--bg) 62%); }
+  .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; opacity: 0; transition: opacity 1.6s var(--ease); }
+  .hero.has-video .fill { opacity: 1; }
+  .scrim { position: absolute; inset: 0; background:
+      linear-gradient(90deg, rgba(11,12,14,.9) 0%, rgba(11,12,14,.55) 45%, rgba(11,12,14,.1) 100%),
+      linear-gradient(0deg, rgba(11,12,14,.95) 0%, rgba(11,12,14,0) 55%); }
+  .hero-inner { position: relative; z-index: 2; }
+  .kicker { display: flex; align-items: center; gap: 1rem; margin: 0 0 1.5rem; animation: fade 1.2s var(--ease) .2s both; }
+  .kicker::before { content: ""; width: 40px; height: 1px; background: var(--accent); }
+  h1 { margin: 0; font: 300 clamp(3.4rem, 9.4vw, 9.6rem)/.9 var(--display); letter-spacing: -.035em; text-shadow: 0 4px 60px rgba(0,0,0,.4); }
+  h1 em { color: #d6d0c3; }
+  .w { display: block; overflow: hidden; padding-bottom: .06em; }
+  .w > span { display: inline-block; transform: translateY(110%); animation: rise 1.3s var(--ease) forwards; animation-delay: calc(.3s + var(--i) * .12s); }
   @keyframes rise { to { transform: none; } }
-  .hero-side { max-width: 42ch; margin-top: 1.75rem; display: grid; gap: 1.75rem; justify-items: start; opacity: 0; animation: fade 1.2s var(--ease) 1.4s forwards; }
-  .hero-side p { margin: 0; color: #d9d4c8; font-size: clamp(1.02rem, 1.3vw, 1.16rem); text-shadow: 0 1px 18px rgba(0,0,0,.6); }
-  .hero-side .btn { min-width: 220px; }
-  @keyframes fade { to { opacity: 1; } }
-  .hero-foot { position: relative; z-index: 3; }
-  .hero-foot .wrap { display: flex; justify-content: space-between; align-items: center; }
-  .scroll-cue { font: 500 .7rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); display: flex; align-items: center; gap: .9rem; }
-  .scroll-cue::after { content: ""; width: 56px; height: 1px; background: var(--mute); animation: cue 2.4s var(--ease) infinite; transform-origin: left; }
-  @keyframes cue { 0% { transform: scaleX(0); } 50% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .row { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 2rem 3rem; align-items: flex-end; justify-content: space-between; margin-top: clamp(2rem, 5svh, 3.5rem); animation: fade 1.2s var(--ease) 1.2s both; }
+  .row p { margin: 0; max-width: 40ch; color: #dcd7cb; font-size: clamp(1.02rem, 1.3vw, 1.18rem); text-shadow: 0 1px 18px rgba(0,0,0,.6); }
+  .hero-meta { position: absolute; z-index: 2; right: var(--pad); top: calc(66px + 2.5rem); text-align: right; }
+  .hero-meta span { display: block; font: 300 1.05rem/1.4 var(--display); color: var(--mute); }
+  .cue { position: absolute; z-index: 2; left: var(--pad); bottom: 1.4rem; font: 500 .68rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); text-decoration: none; display: none; }
+  @media (min-width: 900px) { .cue { display: block; } }
 
-  /* Statement with scroll-linked word reveal */
-  .statement-sec { padding: clamp(7rem, 16vw, 13rem) 0; }
-  .statement { margin: 0; font: 300 clamp(2.2rem, 5.6vw, 5.2rem)/1.08 var(--display); letter-spacing: -.02em; max-width: 20ch; }
-  .sw { opacity: .18; transition: opacity .25s linear; }
-  .statement em .sw { font-style: italic; }
-  .lede { margin: 2.5rem 0 0; color: var(--mute); font-size: clamp(1.02rem, 1.4vw, 1.2rem); max-width: 52ch; }
+  /* Statement */
+  .intro { padding: clamp(7rem, 16vw, 13rem) 0; }
+  .statement { margin: 0; font: 300 clamp(2.2rem, 5.4vw, 5rem)/1.08 var(--display); letter-spacing: -.02em; max-width: 22ch; }
+  .sw { opacity: .14; }
+  .intro .lede { margin: 2.5rem 0 0 auto; max-width: 46ch; color: var(--mute); font-size: clamp(1.02rem, 1.3vw, 1.18rem); }
 
-  /* Chapters: pinned stage */
-  .chapters { position: relative; height: 320vh; border-top: 1px solid var(--line); }
-  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-items: center; background: radial-gradient(90% 70% at 65% 50%, #16191d 0%, var(--bg) 70%); }
-  .stage .wrap { width: 100%; display: grid; gap: 2rem; align-items: center; }
-  @media (min-width: 900px) { .stage .wrap { grid-template-columns: 5fr 7fr; gap: 4rem; } }
-  .ch-text { position: relative; min-height: 300px; }
-  .ch { position: absolute; top: 0; left: 0; right: 0; opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-  .ch h2 { margin: 1rem 0 1rem; font: 300 clamp(2.4rem, 4.8vw, 4.4rem)/1.02 var(--display); letter-spacing: -.02em; }
-  .ch p { margin: 0; color: var(--mute); max-width: 40ch; font-size: clamp(1rem, 1.2vw, 1.1rem); }
-  .ch .idx { font: 300 1rem/1 var(--display); color: var(--accent); display: block; margin-bottom: 1rem; }
+  /* Chapters: pinned, scrubbed footage */
+  .chapters { position: relative; height: 300vh; border-top: 1px solid var(--line); }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0e0f12; }
+  .stage .fill { opacity: .85; }
+  .stage .scrim { background: linear-gradient(90deg, rgba(11,12,14,.92) 0%, rgba(11,12,14,.5) 55%, rgba(11,12,14,.25) 100%); }
+  .stage .wrap { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
+  .ch-stack { position: relative; width: min(560px, 100%); min-height: 330px; }
+  .ch { position: absolute; inset: 0 auto auto 0; width: 100%; opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .ch .num { font: 300 clamp(5rem, 11vw, 9rem)/.8 var(--display); color: var(--accent); display: block; }
+  .ch h2 { margin: 1.2rem 0 1rem; font: 300 clamp(2.2rem, 4.6vw, 4rem)/1.02 var(--display); letter-spacing: -.02em; }
+  .ch p { margin: 0; color: #cfc9bc; max-width: 42ch; }
   .stage[data-ch="0"] .ch-0, .stage[data-ch="1"] .ch-1, .stage[data-ch="2"] .ch-2 { opacity: 1; transform: none; }
-  .progress { display: flex; gap: .5rem; margin-top: 3rem; }
-  .progress i { flex: 1; max-width: 90px; height: 2px; background: var(--line); position: relative; overflow: hidden; }
-  .progress i::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
-  .stage[data-ch="0"] .p-0::after, .stage[data-ch="1"] .p-0::after, .stage[data-ch="1"] .p-1::after, .stage[data-ch="2"] .p-0::after, .stage[data-ch="2"] .p-1::after, .stage[data-ch="2"] .p-2::after { transform: scaleX(1); }
-  .stage-car { position: relative; }
-  .stage-car svg { width: 100%; height: auto; overflow: visible; }
-  .stage-car .ln { fill: none; stroke: var(--ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-  .stage-car .soft { fill: none; stroke: var(--mute); stroke-width: 1; opacity: .4; vector-effect: non-scaling-stroke; }
-  .stage-car .body-fill { fill: rgba(238,233,223,.03); }
-  .co { opacity: 0; transition: opacity .6s var(--ease); }
-  .co .dot { fill: var(--accent); }
-  .co .pulse { fill: none; stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; animation: ping 2.2s var(--ease) infinite; transform-box: fill-box; transform-origin: center; }
-  .co .leader { stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; fill: none; }
-  .co text { fill: var(--ink); font: 400 15px var(--sans); }
-  .co text.tag { fill: var(--mute); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
-  @keyframes ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
-  .stage[data-ch="0"] .co-0, .stage[data-ch="1"] .co-1, .stage[data-ch="2"] .co-2 { opacity: 1; }
-  .spot { fill: url(#spotG); opacity: .9; transition: transform 1.1s var(--ease); }
-  .stage[data-ch="1"] .spot { transform: translate(-330px, 40px); }
-  .stage[data-ch="2"] .spot { transform: translate(300px, 30px); }
-  @media (prefers-reduced-motion: reduce) { .hero .eyebrow { opacity: 1 !important; } }
+  .rail { position: absolute; z-index: 2; right: var(--pad); top: 50%; transform: translateY(-50%); display: grid; gap: 1.1rem; }
+  .rail i { display: block; width: 2px; height: 46px; background: var(--line); transition: background-color .5s, height .5s var(--ease); }
+  .stage[data-ch="0"] .rail i:nth-child(1), .stage[data-ch="1"] .rail i:nth-child(2), .stage[data-ch="2"] .rail i:nth-child(3) { background: var(--accent); height: 72px; }
+
+  /* Services */
+  section.std { padding: clamp(6rem, 13vw, 10rem) 0; border-top: 1px solid var(--line); }
+  .svc { margin-top: 3.5rem; border-top: 1px solid var(--line); }
+  .svc-row { display: grid; gap: .8rem 2.5rem; padding: 2.2rem 0; border-bottom: 1px solid var(--line); transition: padding .5s var(--ease), background-color .5s; }
+  .svc-row:hover { padding-left: 1rem; }
+  @media (min-width: 900px) { .svc-row { grid-template-columns: 5rem 15rem 1fr; align-items: baseline; } }
+  .svc-row .n { font: 300 1.2rem/1 var(--display); color: var(--accent); }
+  .svc-row h3 { margin: 0; font: 400 1.6rem/1.2 var(--display); }
+  .svc-row p { margin: 0; color: var(--mute); max-width: 58ch; }
 
   /* Process */
-  section.std { padding: clamp(6rem, 13vw, 10rem) 0; border-top: 1px solid var(--line); }
-  h2.big { margin: 1rem 0 0; font: 300 clamp(2.4rem, 5vw, 4.4rem)/1.04 var(--display); letter-spacing: -.02em; }
   .timeline { position: relative; margin: 4.5rem 0 0; padding: 0; list-style: none; display: grid; gap: 3rem; }
   @media (min-width: 900px) { .timeline { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
-  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--line); }
-  .timeline::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--accent); transform: scaleX(var(--fill, 0)); transform-origin: left; display: none; }
-  @media (min-width: 900px) { .timeline::after { display: block; } }
-  .step { position: relative; padding-top: 2.5rem; }
+  .timeline::before, .timeline::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; display: none; }
+  .timeline::before { background: var(--line); }
+  .timeline::after { background: var(--accent); transform: scaleX(var(--fill, 0)); transform-origin: left; }
+  @media (min-width: 900px) { .timeline::before, .timeline::after { display: block; } }
+  .step { position: relative; padding-top: 2.6rem; }
   .step::before { content: ""; position: absolute; top: 0; left: 0; width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--accent); background: var(--bg); }
-  .step .when { font: 500 .72rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .step .when { font: 500 .7rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
   .step h3 { margin: 1rem 0 .6rem; font: 400 1.7rem/1.2 var(--display); }
   .step p { margin: 0; color: var(--mute); max-width: 36ch; }
 
-  /* Pull quote */
-  .quote-sec { padding: clamp(6rem, 13vw, 10rem) 0; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .quote { margin: 0; font: 300 italic clamp(2rem, 4.4vw, 3.8rem)/1.15 var(--display); max-width: 26ch; }
-  .quote-note { margin-top: 2rem; color: var(--dim); font-size: .85rem; }
+  /* Quote */
+  .quote-sec { position: relative; overflow: hidden; padding: clamp(6rem, 13vw, 10rem) 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .quote { position: relative; margin: 0; font: 300 italic clamp(2.1rem, 4.6vw, 4rem)/1.14 var(--display); max-width: 26ch; }
+  .quote-note { position: relative; margin-top: 2rem; color: var(--dim); font-size: .85rem; }
 
   /* FAQ */
   details { border-top: 1px solid var(--line); }
   details:last-child { border-bottom: 1px solid var(--line); }
-  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 1.6rem 0; font: 400 clamp(1.15rem, 1.8vw, 1.45rem)/1.3 var(--display); transition: color .2s; }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 1.6rem 0; font: 400 clamp(1.2rem, 1.9vw, 1.5rem)/1.3 var(--display); transition: color .2s; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: "+"; flex: none; font: 300 1.8rem/1 var(--sans); color: var(--mute); transition: transform .4s var(--ease); }
   details[open] summary::after { transform: rotate(45deg); }
@@ -175,21 +149,21 @@
 
   /* Request */
   .request { position: relative; overflow: hidden; border-top: 1px solid var(--line); padding: clamp(6rem, 13vw, 10rem) 0; }
-  .request::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(900px, 120vw); height: 500px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(143,179,232,.10), transparent); pointer-events: none; }
+  .request::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(980px, 130vw); height: 560px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(143,179,232,.10), transparent); pointer-events: none; }
   .request-grid { position: relative; display: grid; gap: 3.5rem; }
   @media (min-width: 900px) { .request-grid { grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; } }
-  .request-grid .lede { margin-top: 1.5rem; }
+  .lede { margin: 1.5rem 0 0; color: var(--mute); max-width: 46ch; }
   form { display: grid; gap: 1.5rem; }
   .field { display: grid; gap: .5rem; }
-  .field label { font: 500 .72rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .field label { font: 500 .7rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
   .field input, .field select { font: 400 1.1rem/1.4 var(--sans); color: var(--ink); background: transparent; width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .85rem 0; appearance: none; }
   .field select { background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%); background-position: calc(100% - 10px) 55%, calc(100% - 5px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
   .field select option { background: var(--surface); color: var(--ink); }
   .field input::placeholder { color: var(--dim); }
   .field input:focus, .field select:focus { outline: none; border-bottom-color: var(--accent); }
   .field .bad { border-bottom-color: #d98b7a; }
-  .form-note { font-size: .8rem; color: var(--mute); margin: 0; }
-  .success { display: none; color: var(--accent); margin: 0; }
+  .form-note { margin: 0; font-size: .8rem; color: var(--mute); }
+  .success { display: none; margin: 0; color: var(--accent); }
   .hp { position: absolute; left: -9999px; }
 
   footer { padding: 3rem 0; border-top: 1px solid var(--line); }
@@ -200,34 +174,32 @@
   .foot a:hover { color: var(--ink); }
   .foot small { color: var(--mute); font-size: .8rem; max-width: 46ch; }
 
-  /* Scroll reveal */
+  /* Reveal */
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
   .reveal.in { opacity: 1; transform: none; }
 
-  /* Mobile stage: car on top, copy beneath */
+  /* Mobile: stage copy at the bottom, rail hidden */
   @media (max-width: 899px) {
-    .stage { grid-template-rows: auto 1fr; align-content: center; }
-    .stage .wrap { gap: 1rem; }
-    .ch-text { min-height: 220px; }
-    .ch h2 { font-size: clamp(2rem, 8vw, 2.6rem); }
-    .progress { margin-top: 1.5rem; }
+    .stage .wrap { align-items: flex-end; padding-bottom: 3rem; }
+    .stage .scrim { background: linear-gradient(0deg, rgba(11,12,14,.95) 0%, rgba(11,12,14,.5) 50%, rgba(11,12,14,.2) 100%); }
+    .rail, .hero-meta { display: none; }
+    .ch-stack { min-height: 300px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    body::after, .car *, .car-ground, .lb, .w > span, .hero-side, .scroll-cue::after, .co .pulse { animation: none !important; }
-    .car .draw { stroke-dashoffset: 0; }
-    .car .body-fill, .car-ground, .hero-side { opacity: 1; }
+    body::after, .kicker, .row, .w > span { animation: none !important; }
     .w > span { transform: none; }
+    .kicker, .row, .fill { opacity: 1; }
+    .fill { transition: none; }
     .chapters { height: auto; }
-    .stage { position: relative; height: auto; padding: 5rem 0; }
-    .ch { position: relative; opacity: 1; transform: none; margin-bottom: 2.5rem; }
-    .ch-text { min-height: 0; }
-    .ch-text .ch + .ch { margin-top: 0; }
-    .progress { display: none; }
-    .co { opacity: 1; }
-    .sw { opacity: 1; }
+    .stage { position: relative; height: auto; padding: 6rem 0; }
+    .ch-stack { position: relative; min-height: 0; }
+    .ch { position: relative; opacity: 1; transform: none; margin-bottom: 3rem; }
+    .rail { display: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
+    .btn, summary::after { transition: none; }
+    .sw { opacity: 1 !important; }
   }
 </style>
 </head>
@@ -238,8 +210,9 @@
   <div class="ld-track"><i id="ld-bar"></i></div>
   <div class="ld-pct" id="ld-pct">0%</div>
 </div>
+<div id="progress" aria-hidden="true"></div>
 
-<header id="top-bar">
+<header>
   <div class="wrap">
     <a class="mark" href="#top">BMW <em>Atelier</em></a>
     <nav class="primary" aria-label="Primary">
@@ -251,143 +224,90 @@
   </div>
 </header>
 
-<main>
+<main id="top">
 
-  <!-- HERO -->
   <section class="hero" aria-label="Introduction">
-    <video class="hero-video" data-video muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
-    <div class="shade"></div>
-    <div class="lb top"></div>
-    <div class="lb bot"></div>
-
-    <div class="hero-top">
-      <div class="wrap">
-        <div>
-          <p class="eyebrow" style="opacity:0;animation:fade 1s .2s forwards">Commissioned brand vehicles</p>
-          <h1 aria-label="Your company, specified to the millimetre.">
-            <span class="w" style="--i:0"><span>Your</span></span>
-            <span class="w" style="--i:1"><span>company,</span></span>
-            <span class="w" style="--i:2"><span><em>specified</em></span></span>
-            <span class="w" style="--i:3"><span>to</span></span>
-            <span class="w" style="--i:4"><span>the</span></span>
-            <span class="w" style="--i:5"><span>millimetre.</span></span>
-          </h1>
-        </div>
-        <div class="hero-side">
-          <p>BMW Atelier is a concept coachbuilding programme. We start from a current BMW M flagship and commission the interior, finish and insignia around your brand.</p>
-          <a class="btn" href="#request">Start a commission</a>
-        </div>
+    <video class="fill" data-video muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="scrim"></div>
+    <div class="hero-meta" aria-hidden="true"><span>Concept Nº 001</span><span>Munich, by commission</span></div>
+    <div class="wrap hero-inner">
+      <p class="kicker eyebrow">Commissioned brand vehicles</p>
+      <h1>
+        <span class="w" style="--i:0"><span>Your company,</span></span>
+        <span class="w" style="--i:1"><span><em>specified</em> to the</span></span>
+        <span class="w" style="--i:2"><span>millimetre.</span></span>
+      </h1>
+      <div class="wrap row" style="padding:0">
+        <p>BMW Atelier is a concept coachbuilding programme. We start from a current BMW M flagship and commission the interior, finish and insignia around your brand.</p>
+        <a class="btn" href="#request">Start a commission</a>
       </div>
     </div>
-
-    
-
-    <div class="hero-foot">
-      <div class="wrap">
-        <span class="scroll-cue">Scroll to see the anatomy</span>
-      </div>
-    </div>
+    <a class="cue" href="#manifesto">Scroll</a>
   </section>
 
-  <!-- STATEMENT -->
-  <section class="statement-sec" aria-label="The problem">
+  <section class="intro" id="manifesto">
     <div class="wrap">
-      <p class="statement" id="statement">
-        <span class="sw">A</span> <span class="sw">flagship</span> <span class="sw">is</span> <span class="sw">the</span> <span class="sw">one</span> <span class="sw">thing</span> <span class="sw">you</span> <span class="sw">use</span> <span class="sw">every</span> <span class="sw">day</span> <span class="sw">that</span> <span class="sw">nobody</span> <span class="sw">else</span> <span class="sw">has</span> <span class="sw">specified</span> <span class="sw">for</span> <span class="sw">you.</span> <em><span class="sw">It</span> <span class="sw">should</span> <span class="sw">be.</span></em>
-      </p>
+      <p class="statement" id="statement">A flagship is the one thing you use every day that nobody else has specified for you.</p>
       <p class="lede reveal">Off-the-shelf luxury reads as anonymous from the driver's seat. A commissioned vehicle carries your identity in the materials you touch, the light you see and the marks on the body.</p>
     </div>
   </section>
 
-  <!-- CHAPTERS: pinned anatomy -->
   <section class="chapters" id="chapters" aria-label="Anatomy of a commission">
     <div class="stage" data-ch="0">
-      <video class="bg-video" data-video muted playsinline preload="auto" aria-hidden="true" style="opacity:.7"></video>
-      <div class="shade"></div>
+      <video class="fill" data-video muted playsinline preload="auto" aria-hidden="true"></video>
+      <div class="scrim"></div>
       <div class="wrap">
-        <div class="ch-text">
-          <div class="ch ch-0">
-            <span class="idx">01</span>
-            <h2>The cabin, <em style="font-style:italic;color:var(--mute)">your way.</em></h2>
-            <p>Merino leather and stitching matched to your brand's colour values. Ambient light tuned to the same palette, so the interior reads as yours from the first step inside.</p>
-          </div>
-          <div class="ch ch-1">
-            <span class="idx">02</span>
-            <h2>Marks, <em style="font-style:italic;color:var(--mute)">in metal.</em></h2>
-            <p>Your insignia crafted in titanium and set into the body at the front and the rear, in the exact finish your guidelines specify.</p>
-          </div>
-          <div class="ch ch-2">
-            <span class="idx">03</span>
-            <h2>Coverage, <em style="font-style:italic;color:var(--mute)">in writing.</em></h2>
-            <p>Before any work begins, we confirm in writing how each modification affects your BMW warranty, under BMW AG's published terms.</p>
-          </div>
+        <div class="ch-stack">
+          <div class="ch ch-0"><span class="num">01</span><h2>The cabin, <em>your way.</em></h2><p>Merino leather and stitching matched to your brand's colour values. Ambient light tuned to the same palette, so the interior reads as yours from the first step inside.</p></div>
+          <div class="ch ch-1"><span class="num">02</span><h2>Marks, <em>in metal.</em></h2><p>Your insignia crafted in titanium and set into the body at the front and the rear, in the exact finish your guidelines specify.</p></div>
+          <div class="ch ch-2"><span class="num">03</span><h2>Coverage, <em>in writing.</em></h2><p>Before any work begins, we confirm in writing how each modification affects your BMW warranty, under BMW AG's published terms.</p></div>
         </div>
-        <div class="progress" aria-hidden="true"><i class="p-0"></i><i class="p-1"></i><i class="p-2"></i></div>
+      </div>
+      <div class="rail" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="std" id="services">
+    <div class="wrap">
+      <div class="reveal"><span class="eyebrow">Services</span><h2 class="big">Three things, done properly.</h2></div>
+      <div class="svc">
+        <div class="svc-row reveal"><span class="n">01</span><h3>Platform baseline</h3><p>We begin with a current BMW M model. Powertrain and chassis stay as the factory built them, so the engineering you chose remains intact.</p></div>
+        <div class="svc-row reveal"><span class="n">02</span><h3>Brand interior</h3><p>Your identity expressed in Merino leather, stitching, trim and ambient light, matched to the colour values in your brand guidelines.</p></div>
+        <div class="svc-row reveal"><span class="n">03</span><h3>Warranty confirmation</h3><p>Before work starts, we confirm in writing how each modification affects your BMW warranty coverage, under BMW AG's published terms.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- PROCESS -->
   <section class="std" id="process">
     <div class="wrap">
-      <div class="reveal"><span class="eyebrow">Process</span>
-        <h2 class="big">From brief to driveway, in three stages.</h2></div>
+      <div class="reveal"><span class="eyebrow">Process</span><h2 class="big">From brief to driveway.</h2></div>
       <ol class="timeline" id="timeline">
-        <li class="step reveal">
-          <span class="when">Stage one</span>
-          <h3>Consultation</h3>
-          <p>We review your brand guidelines with your leadership team and agree the brief in writing.</p>
-        </li>
-        <li class="step reveal">
-          <span class="when">Stage two</span>
-          <h3>Digital rendition</h3>
-          <p>You approve materials and colours on photorealistic renders before anything is cut or dyed.</p>
-        </li>
-        <li class="step reveal">
-          <span class="when">Stage three</span>
-          <h3>Build</h3>
-          <p>Your vehicle enters production. Typical build time is 12 to 16 weeks, confirmed per commission.</p>
-        </li>
+        <li class="step reveal"><span class="when">Stage one</span><h3>Consultation</h3><p>We review your brand guidelines with your leadership team and agree the brief in writing.</p></li>
+        <li class="step reveal"><span class="when">Stage two</span><h3>Digital rendition</h3><p>You approve materials and colours on photorealistic renders before anything is cut or dyed.</p></li>
+        <li class="step reveal"><span class="when">Stage three</span><h3>Build</h3><p>Your vehicle enters production. Typical build time is 12 to 16 weeks, confirmed per commission.</p></li>
       </ol>
     </div>
   </section>
 
-  <!-- QUOTE -->
   <section class="quote-sec">
-    <video class="bg-video" data-video muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video>
-    <div class="shade"></div>
     <div class="wrap">
       <p class="quote reveal">"Our headquarters took years to design. The car I drive every day should carry the same care."</p>
       <p class="quote-note reveal">Placeholder for a client quote. Replace with a real, approved testimonial before launch.</p>
     </div>
   </section>
 
-  <!-- FAQ -->
   <section class="std" id="questions">
-    <div class="wrap" style="max-width:960px">
-      <div class="reveal"><span class="eyebrow">Questions</span>
-        <h2 class="big">Answers before you ask.</h2></div>
+    <div class="wrap" style="max-width:980px">
+      <div class="reveal"><span class="eyebrow">Questions</span><h2 class="big">Answers before you ask.</h2></div>
       <div style="margin-top:3rem">
-        <details class="reveal">
-          <summary>Does this affect my factory warranty?</summary>
-          <p>We confirm warranty coverage in writing for each commission, before work begins, and align every modification with BMW AG's published terms.</p>
-        </details>
-        <details class="reveal">
-          <summary>Can you match our brand colours?</summary>
-          <p>Yes. Send your brand guidelines with hex or Pantone values, and we match stitching, trim and lighting as closely as the available materials allow. Your approval on the digital rendition comes before any work starts.</p>
-        </details>
-        <details class="reveal">
-          <summary>What does a commission cost?</summary>
-          <p>Cost depends on the base vehicle, the materials and the scope of engineering work. We quote each commission after consultation. A deposit is due when you approve the digital rendition; terms are set out in your proposal.</p>
-        </details>
+        <details class="reveal"><summary>Does this affect my factory warranty?</summary><p>We confirm warranty coverage in writing for each commission, before work begins, and align every modification with BMW AG's published terms.</p></details>
+        <details class="reveal"><summary>Can you match our brand colours?</summary><p>Yes. Send your brand guidelines with hex or Pantone values, and we match stitching, trim and lighting as closely as the available materials allow. Your approval on the digital rendition comes before any work starts.</p></details>
+        <details class="reveal"><summary>What does a commission cost?</summary><p>Cost depends on the base vehicle, the materials and the scope of engineering work. We quote each commission after consultation. A deposit is due when you approve the digital rendition; terms are set out in your proposal.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- REQUEST -->
   <section class="request" id="request">
-    <video class="bg-video" data-video muted autoplay loop playsinline preload="metadata" aria-hidden="true" style="opacity:.3"></video>
-    <div class="shade"></div>
     <div class="wrap request-grid">
       <div class="reveal">
         <span class="eyebrow">Request</span>
@@ -396,27 +316,11 @@
       </div>
       <div class="reveal">
         <form id="request-form" novalidate>
-          <div class="field">
-            <label for="name">Full name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe">
-          </div>
-          <div class="field">
-            <label for="email">Work email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com">
-          </div>
-          <div class="field">
-            <label for="company">Company</label>
-            <input id="company" name="company" type="text" autocomplete="organization" required placeholder="Company name">
-          </div>
-          <div class="field">
-            <label for="model">Model of interest</label>
-            <select id="model" name="model">
-              <option value="">Not sure yet</option>
-              <option>BMW M3</option>
-              <option>BMW M5</option>
-              <option>BMW M8</option>
-              <option>BMW X5 M</option>
-            </select>
+          <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe"></div>
+          <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com"></div>
+          <div class="field"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" required placeholder="Company name"></div>
+          <div class="field"><label for="model">Model of interest</label>
+            <select id="model" name="model"><option value="">Not sure yet</option><option>BMW M3</option><option>BMW M5</option><option>BMW M8</option><option>BMW X5 M</option></select>
           </div>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn" type="submit">Request consultation</button>
@@ -439,14 +343,23 @@
 
 <script>
   (function () {
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // ONE PATH FOR THE VIDEO. Relative to the page, so keep the assets folder beside this file.
+    // One path for the video. Keep the assets folder beside this file.
     var VIDEO_SRC = 'assets/videos/video.mp4';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
 
     var heroEl = document.querySelector('.hero');
     var heroVideo = heroEl.querySelector('video');
-    var stageEl = document.querySelector('.stage');
-    var scrubVideo = stageEl.querySelector('video');
+    var stage = document.querySelector('.stage');
+    var scrub = stage.querySelector('video');
+    var chapters = document.getElementById('chapters');
+    var timeline = document.getElementById('timeline');
+    var st = document.getElementById('statement');
+
+    // Split the statement into words for scroll-lit reveal
+    var words = st.textContent.trim().split(/\s+/);
+    st.innerHTML = words.map(function (w) { return '<span class="sw">' + w + '</span>'; }).join(' ');
+    var sw = st.querySelectorAll('.sw');
 
     document.querySelectorAll('video[data-video]').forEach(function (v) {
       v.muted = true;
@@ -454,87 +367,56 @@
       v.load();
     });
     heroVideo.addEventListener('playing', function () { heroEl.classList.add('has-video'); });
-    scrubVideo.addEventListener('loadedmetadata', function () { stageEl.classList.add('has-video'); });
-    scrubVideo.addEventListener('error', function () { stageEl.classList.remove('has-video'); });
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      heroVideo.pause();
-      document.querySelectorAll('video.bg-video').forEach(function (v) { v.pause(); });
-    }
+    scrub.addEventListener('loadedmetadata', function () { /* scrub ready */ });
+    if (reduce) { heroVideo.pause(); document.querySelectorAll('video[data-video]').forEach(function (v) { v.pause(); }); }
 
-    // Loading screen: progress follows the hero video's buffering
+    // Loader: follows the hero video's buffering, with a time limit
     var loader = document.getElementById('loader');
     var ldBar = document.getElementById('ld-bar');
     var ldPct = document.getElementById('ld-pct');
     var loaderDone = false;
-
-    function setLoad(p) {
-      p = Math.max(0, Math.min(1, p));
-      ldBar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
-      ldPct.textContent = Math.round(p * 100) + '%';
-    }
+    function setLoad(p) { p = clamp(p); ldBar.style.transform = 'scaleX(' + p.toFixed(3) + ')'; ldPct.textContent = Math.round(p * 100) + '%'; }
     function finishLoad() {
       if (loaderDone) return;
       loaderDone = true;
       setLoad(1);
-      setTimeout(function () {
-        loader.classList.add('done');
-        document.body.classList.remove('loading');
-      }, 350);
+      setTimeout(function () { loader.classList.add('done'); document.body.classList.remove('loading'); }, 350);
     }
-    function buffered() {
+    heroVideo.addEventListener('progress', function () {
       var b = heroVideo.buffered;
-      if (!b.length || !heroVideo.duration) return 0;
-      return b.end(b.length - 1) / heroVideo.duration;
-    }
-    heroVideo.addEventListener('progress', function () { setLoad(buffered() * 0.95); });
+      if (b.length && heroVideo.duration) setLoad(b.end(b.length - 1) / heroVideo.duration * 0.95);
+    });
     heroVideo.addEventListener('canplay', finishLoad);
     heroVideo.addEventListener('error', finishLoad);
-    setTimeout(finishLoad, 9000); // never hold the page longer than this
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finishLoad();
+    setTimeout(finishLoad, 9000);
+    if (reduce) finishLoad();
 
-    var bar = document.getElementById('top-bar');
-    var statement = document.querySelectorAll('#statement .sw');
-    var chapters = document.querySelector('.chapters');
-    var stage = document.querySelector('.stage');
-    var timeline = document.getElementById('timeline');
-    var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+    // Scroll-linked: progress hairline, statement, chapters, timeline
     var ticking = false;
-
     function update() {
       ticking = false;
       var vh = window.innerHeight;
-      bar.classList.toggle('solid', window.scrollY > vh * 0.8);
+      var max = document.documentElement.scrollHeight - vh;
+      document.documentElement.style.setProperty('--p', (max > 0 ? window.scrollY / max : 0).toFixed(4));
 
-      // Statement: words light up as the block passes through the viewport
-      var st = document.getElementById('statement').getBoundingClientRect();
-      var sp = clamp((vh * 0.9 - st.top) / (vh * 0.55));
-      var n = statement.length;
-      for (var i = 0; i < n; i++) {
-        var t = clamp(sp * n - i);
-        statement[i].style.opacity = (0.18 + 0.82 * t).toFixed(3);
-      }
+      var r = st.getBoundingClientRect();
+      var sp = clamp((vh * 0.9 - r.top) / (vh * 0.6));
+      var n = sw.length;
+      if (!reduce) for (var i = 0; i < n; i++) sw[i].style.opacity = (0.14 + 0.86 * clamp(sp * n - i)).toFixed(3);
 
-      // Chapters: pinned stage advances on scroll
       if (!reduce) {
         var cr = chapters.getBoundingClientRect();
-        var total = chapters.offsetHeight - vh;
-        var cp = clamp(-cr.top / total);
-        var idx = Math.min(2, Math.floor(cp * 3));
-        if (stage.dataset.ch !== String(idx)) stage.dataset.ch = String(idx);
-
-        // Scrub the footage with scroll (only once the video has loaded)
-        if (scrubVideo.readyState >= 1 && scrubVideo.duration) {
-          var target = cp * scrubVideo.duration;
-          if (Math.abs(scrubVideo.currentTime - target) > 0.04) scrubVideo.currentTime = target;
+        var cp = clamp(-cr.top / (chapters.offsetHeight - vh));
+        stage.dataset.ch = String(Math.min(2, Math.floor(cp * 3)));
+        if (scrub.readyState >= 1 && scrub.duration) {
+          var t = cp * scrub.duration;
+          if (Math.abs(scrub.currentTime - t) > 0.04) scrub.currentTime = t;
         }
       }
 
-      // Timeline fill
       var tr = timeline.getBoundingClientRect();
-      var tp = clamp((vh * 0.85 - tr.top) / (tr.height + vh * 0.3));
-      timeline.style.setProperty('--fill', tp.toFixed(3));
+      timeline.style.setProperty('--fill', clamp((vh * 0.85 - tr.top) / (tr.height + vh * 0.3)).toFixed(3));
     }
-
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
@@ -546,14 +428,12 @@
       items.forEach(function (el) { el.classList.add('in'); });
     } else {
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
       items.forEach(function (el) { io.observe(el); });
     }
 
-    // Form (wire the endpoint before launch)
+    // Request form (wire the endpoint before launch)
     var form = document.getElementById('request-form');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
