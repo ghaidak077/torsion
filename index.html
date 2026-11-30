@@ -74,14 +74,6 @@ h1 em{font-style:normal;color:var(--acc)}
 .hb{position:relative}
 .sub{margin:0;max-width:46ch;color:#e6e2f7;font-size:clamp(1rem,1.3vw,1.15rem);animation:fade 1.1s var(--ease) 1.1s both}
 .acts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;animation:fade 1.1s var(--ease) 1.3s both}
-.fc{display:none;position:absolute;right:0;bottom:0;width:260px;padding:.6rem;border-radius:var(--r);background:rgba(13,9,25,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);text-decoration:none;animation:fade 1.1s var(--ease) 1.5s both;transition:transform .5s var(--ease)}
-.fc:hover{transform:translateY(-6px)}
-.fc img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:3px}
-.fc div{padding:.8rem .4rem .3rem}.fc small{display:flex;align-items:center;gap:.5rem;font:600 .64rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.fc small::before{content:"";width:6px;height:6px;background:var(--acc);animation:blink 2s steps(2) infinite}
-@keyframes blink{50%{opacity:.25}}
-.fc b{display:block;margin-top:.5rem;font:600 1rem/1.2 var(--head);font-stretch:108%}.fc span{color:var(--mute);font-size:.85rem}
-@media(min-width:960px){.fc{display:block}}
 /* spec sheet */
 .stats{position:relative;padding:calc(14px + clamp(2.5rem,5vw,4rem)) 0 clamp(3rem,6vw,5rem);background:var(--bg)}
 .stats .wrap{position:relative}
@@ -189,9 +181,9 @@ footer{padding:4rem 0 1.5rem;background:var(--bg)}
 .wm{margin:3.5rem 0 0;font:600 clamp(3rem,15vw,14rem)/.8 var(--head);font-stretch:118%;text-transform:uppercase;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(245,243,255,.18);white-space:nowrap;user-select:none}
 .legal{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color:#8d86a8;font-size:.78rem;max-width:92ch}
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.js .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ln>span,.sub,.acts,.fc,.dim,.fc small::before,.gx-dot::after{animation:none!important}.ln>span{transform:none}.vid{transform:none;transition:none}.js .reveal{opacity:1;transform:none;transition:none}.chs{height:auto}.stage{position:relative;height:auto;padding:5rem 0}.plate{display:block}.ch{opacity:1;visibility:visible;transform:none;margin-bottom:2rem}.count,.mr,#rul{display:none!important}.card,.card p,.card i{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ln>span,.sub,.acts,.dim,.gx-dot::after{animation:none!important}.ln>span{transform:none}.vid{transform:none;transition:none}.js .reveal{opacity:1;transform:none;transition:none}.chs{height:auto}.stage{position:relative;height:auto;padding:5rem 0}.plate{display:block}.ch{opacity:1;visibility:visible;transform:none;margin-bottom:2rem}.count,.mr,#rul{display:none!important}.card,.card p,.card i{transition:none}}
 </style>
-<noscript><style>#loader{display:none!important}.ln>span{transform:none!important;animation:none!important}.vid,.sub,.acts,.fc,.dim{opacity:1!important;animation:none!important}</style></noscript>
+<noscript><style>#loader{display:none!important}.ln>span{transform:none!important;animation:none!important}.vid,.sub,.acts,.dim{opacity:1!important;animation:none!important}</style></noscript>
 </head>
 <body class="loading">
 <a class="skip" href="#top">Skip to content</a>
@@ -217,7 +209,6 @@ footer{padding:4rem 0 1.5rem;background:var(--bg)}
         <p class="sub">We start from a current BMW M flagship and commission the interior, finish and insignia around your brand.</p>
         <div class="acts"><a class="btn" href="#services">Explore the service</a><a class="btn g" href="#chs">See it built</a></div>
       </div>
-      <a class="fc" href="#chs"><img src="assets/images/frame-street.jpg" alt="" width="640" height="400" loading="eager"><div><small>Now showing</small><b>BMW M, specified</b><span>Illustrative concept</span></div></a>
     </div>
   </div>
 </section>
