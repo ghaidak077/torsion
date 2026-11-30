@@ -32,7 +32,10 @@
 
   /* Real footage. If the video fails to load, the drawn car stays as the fallback. */
   .hero-video, .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-  .hero-video { z-index: 0; opacity: 0; filter: grayscale(.2) contrast(1.06) brightness(.8); transition: opacity 1.6s var(--ease); }
+  .hero-video { z-index: 0; opacity: 0; filter: contrast(1.04); transition: opacity 1.6s var(--ease); }
+  @media (min-width: 900px) {
+    .hero-video, .bg-video { object-fit: contain; background: #000; }
+  }
   .hero.has-video .hero-video { opacity: 1; }
   .hero.has-video .car, .hero.has-video .car-ground { display: none; }
   .bg-video { z-index: 0; opacity: .45; filter: grayscale(.3) brightness(.7); }
@@ -41,6 +44,17 @@
   .quote-sec, .request { position: relative; overflow: hidden; }
   .quote-sec > .wrap, .request > .wrap, .stage > .wrap { position: relative; z-index: 2; }
   .stage.has-video .stage-car svg { display: none; }
+
+  /* Loading screen: shows real buffering progress of the hero video */
+  #loader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.75rem; transition: opacity .9s var(--ease), visibility .9s; }
+  #loader.done { opacity: 0; visibility: hidden; }
+  .ld-mark { font: 300 clamp(1.6rem, 3vw, 2.2rem)/1 var(--display); letter-spacing: -.01em; }
+  .ld-mark em { color: var(--mute); }
+  .ld-track { width: min(260px, 60vw); height: 1px; background: var(--line); overflow: hidden; }
+  .ld-track i { display: block; height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s linear; }
+  .ld-pct { font: 500 .72rem/1 var(--sans); letter-spacing: .16em; color: var(--mute); font-variant-numeric: tabular-nums; }
+  body.loading .hero *, body.loading .lb { animation-play-state: paused !important; }
+  @media (min-width: 900px) { .stage .wrap { grid-template-columns: 1fr; } .ch-text { max-width: 560px; } }
 
   /* Film grain over the whole page */
   body::after {
@@ -226,7 +240,13 @@
   }
 </style>
 </head>
-<body>
+<body class="loading">
+
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld-mark">BMW <em>Atelier</em></div>
+  <div class="ld-track"><i id="ld-bar"></i></div>
+  <div class="ld-pct" id="ld-pct">0%</div>
+</div>
 
 <header id="top-bar">
   <div class="wrap">
@@ -248,7 +268,6 @@
     <div class="shade"></div>
     <div class="lb top"></div>
     <div class="lb bot"></div>
-    <div class="car-ground" aria-hidden="true"></div>
 
     <div class="hero-top">
       <div class="wrap">
@@ -270,33 +289,7 @@
       </div>
     </div>
 
-    <svg class="car" viewBox="0 0 1000 380" role="img" aria-label="Line drawing of a BMW M coupé">
-      <defs>
-        <linearGradient id="sweepG" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stop-color="#f1e3c2" stop-opacity="0"/>
-          <stop offset=".5" stop-color="#f1e3c2" stop-opacity=".32"/>
-          <stop offset="1" stop-color="#f1e3c2" stop-opacity="0"/>
-        </linearGradient>
-        <clipPath id="clipCar"><path d="M70 262 L70 226 Q74 206 110 200 L230 182 Q300 110 420 102 L630 100 Q712 104 780 170 L868 188 Q930 198 934 240 L934 262 Q934 276 920 276 L80 276 Q70 276 70 262 Z"/></clipPath>
-      </defs>
-      <!-- body -->
-      <path class="ln draw d1" pathLength="1" d="M70 262 L70 226 Q74 206 110 200 L230 182 Q300 110 420 102 L630 100 Q712 104 780 170 L868 188 Q930 198 934 240 L934 262 Q934 276 920 276 L80 276 Q70 276 70 262 Z"/>
-      <path class="body-fill" d="M70 262 L70 226 Q74 206 110 200 L230 182 Q300 110 420 102 L630 100 Q712 104 780 170 L868 188 Q930 198 934 240 L934 262 Q934 276 920 276 L80 276 Q70 276 70 262 Z"/>
-      <!-- greenhouse and glass -->
-      <path class="ln draw d2" pathLength="1" d="M300 184 Q340 128 430 118 L620 116 Q700 120 752 178 Z"/>
-      <path class="soft draw d3" pathLength="1" d="M338 178 Q368 140 436 132 L600 130 Q664 134 706 178 Z"/>
-      <path class="soft draw d3" pathLength="1" d="M520 196 L520 276"/>
-      <path class="soft draw d4" pathLength="1" d="M120 236 Q400 222 880 226"/>
-      <!-- wheels -->
-      <circle class="ln draw d3" pathLength="1" cx="230" cy="276" r="58"/>
-      <circle class="ln draw d4" pathLength="1" cx="800" cy="276" r="58"/>
-      <circle class="soft draw d4" pathLength="1" cx="230" cy="276" r="28"/>
-      <circle class="soft draw d4" pathLength="1" cx="800" cy="276" r="28"/>
-      <!-- light sweep clipped to the body -->
-      <g clip-path="url(#clipCar)">
-        <rect class="sweep" x="0" y="80" width="260" height="220" fill="url(#sweepG)"/>
-      </g>
-    </svg>
+    
 
     <div class="hero-foot">
       <div class="wrap">
@@ -338,50 +331,7 @@
             <p>Before any work begins, we confirm in writing how each modification affects your BMW warranty, under BMW AG's published terms.</p>
           </div>
         </div>
-        <div class="stage-car">
-          <svg viewBox="0 0 1000 380" role="img" aria-label="Annotated line drawing of the commissioned vehicle">
-            <defs>
-              <radialGradient id="spotG"><stop offset="0" stop-color="#8fb3e8" stop-opacity=".16"/><stop offset="1" stop-color="#8fb3e8" stop-opacity="0"/></radialGradient>
-            </defs>
-            <circle class="spot" cx="520" cy="170" r="260"/>
-            <path class="ln" d="M70 262 L70 226 Q74 206 110 200 L230 182 Q300 110 420 102 L630 100 Q712 104 780 170 L868 188 Q930 198 934 240 L934 262 Q934 276 920 276 L80 276 Q70 276 70 262 Z"/>
-            <path class="body-fill" d="M70 262 L70 226 Q74 206 110 200 L230 182 Q300 110 420 102 L630 100 Q712 104 780 170 L868 188 Q930 198 934 240 L934 262 Q934 276 920 276 L80 276 Q70 276 70 262 Z"/>
-            <path class="ln" d="M300 184 Q340 128 430 118 L620 116 Q700 120 752 178 Z"/>
-            <path class="soft" d="M338 178 Q368 140 436 132 L600 130 Q664 134 706 178 Z"/>
-            <path class="soft" d="M520 196 L520 276"/>
-            <path class="soft" d="M120 236 Q400 222 880 226"/>
-            <circle class="ln" cx="230" cy="276" r="58"/>
-            <circle class="ln" cx="800" cy="276" r="58"/>
-            <circle class="soft" cx="230" cy="276" r="28"/>
-            <circle class="soft" cx="800" cy="276" r="28"/>
-
-            <!-- callout 0: cabin -->
-            <g class="co co-0">
-              <path class="leader" d="M520 170 L560 84 L640 84"/>
-              <circle class="dot" cx="520" cy="170" r="4"/>
-              <circle class="pulse" cx="520" cy="170" r="8"/>
-              <text class="tag" x="650" y="70">Interior</text>
-              <text x="650" y="92">Merino, brand-matched stitching</text>
-            </g>
-            <!-- callout 1: insignia -->
-            <g class="co co-1">
-              <path class="leader" d="M92 236 L140 330 L230 330"/>
-              <circle class="dot" cx="92" cy="236" r="4"/>
-              <circle class="pulse" cx="92" cy="236" r="8"/>
-              <text class="tag" x="240" y="322">Insignia</text>
-              <text x="240" y="344">Titanium, in your mark</text>
-            </g>
-            <!-- callout 2: warranty -->
-            <g class="co co-2">
-              <path class="leader" d="M868 188 L940 90 L900 90"/>
-              <circle class="dot" cx="868" cy="188" r="4"/>
-              <circle class="pulse" cx="868" cy="188" r="8"/>
-              <text class="tag" x="890" y="74" style="text-anchor:end">Warranty</text>
-              <text x="890" y="46" style="text-anchor:end">Confirmed in writing</text>
-            </g>
-          </svg>
-          <div class="progress" aria-hidden="true"><i class="p-0"></i><i class="p-1"></i><i class="p-2"></i></div>
-        </div>
+        <div class="progress" aria-hidden="true"><i class="p-0"></i><i class="p-1"></i><i class="p-2"></i></div>
       </div>
     </div>
   </section>
@@ -519,6 +469,37 @@
       heroVideo.pause();
       document.querySelectorAll('video.bg-video').forEach(function (v) { v.pause(); });
     }
+
+    // Loading screen: progress follows the hero video's buffering
+    var loader = document.getElementById('loader');
+    var ldBar = document.getElementById('ld-bar');
+    var ldPct = document.getElementById('ld-pct');
+    var loaderDone = false;
+
+    function setLoad(p) {
+      p = Math.max(0, Math.min(1, p));
+      ldBar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+      ldPct.textContent = Math.round(p * 100) + '%';
+    }
+    function finishLoad() {
+      if (loaderDone) return;
+      loaderDone = true;
+      setLoad(1);
+      setTimeout(function () {
+        loader.classList.add('done');
+        document.body.classList.remove('loading');
+      }, 350);
+    }
+    function buffered() {
+      var b = heroVideo.buffered;
+      if (!b.length || !heroVideo.duration) return 0;
+      return b.end(b.length - 1) / heroVideo.duration;
+    }
+    heroVideo.addEventListener('progress', function () { setLoad(buffered() * 0.95); });
+    heroVideo.addEventListener('canplay', finishLoad);
+    heroVideo.addEventListener('error', finishLoad);
+    setTimeout(finishLoad, 9000); // never hold the page longer than this
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finishLoad();
 
     var bar = document.getElementById('top-bar');
     var statement = document.querySelectorAll('#statement .sw');
