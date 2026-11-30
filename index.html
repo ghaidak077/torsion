@@ -6,6 +6,10 @@
 <title>BMW Atelier Concept | Ghaidak Portfolio</title>
 <meta name="description" content="A portfolio concept study by Ghaidak: a coachbuilding programme that turns a current BMW M flagship into a bespoke expression of a brand. Not affiliated with BMW AG.">
 <meta name="theme-color" content="#0b0c0e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BMW Atelier Concept | Ghaidak">
+<meta property="og:description" content="A portfolio coachbuilding concept by Ghaidak. Not affiliated with BMW AG.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0c0e'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23eee9df'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Inter+Tight:wght@400..600&display=swap" rel="stylesheet">
@@ -99,13 +103,13 @@
   .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(80% 90% at 60% 40%, #1a1d22 0%, #0e0f12 70%); }
   .stage .fill { opacity: .85; transform: none; }
   .stage .scrim { background: linear-gradient(90deg, rgba(11,12,14,.92) 0%, rgba(11,12,14,.5) 55%, rgba(11,12,14,.25) 100%); }
-  .stage .wrap { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
-  .ch-stack { position: relative; width: min(560px, 100%); min-height: 330px; }
-  .ch { position: absolute; inset: 0 auto auto 0; width: 100%; opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-  .ch .num { font: 300 clamp(5rem, 11vw, 9rem)/.8 var(--display); color: var(--accent); display: block; }
+  .stage .wrap { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; padding-top: calc(66px + 4svh); padding-bottom: 4svh; }
+  .ch-stack { display: grid; width: min(560px, 100%); }
+  .ch { grid-area: 1 / 1; width: 100%; opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
+  .ch .num { font: 300 clamp(4rem, min(11vw, 18svh), 9rem)/.8 var(--display); color: var(--accent); display: block; }
   .ch h2 { margin: 1.2rem 0 1rem; font: 300 clamp(2.2rem, 4.6vw, 4rem)/1.02 var(--display); letter-spacing: -.02em; }
   .ch p { margin: 0; color: #cfc9bc; max-width: 42ch; }
-  .stage[data-ch="0"] .ch-0, .stage[data-ch="1"] .ch-1, .stage[data-ch="2"] .ch-2 { opacity: 1; transform: none; }
+  .stage[data-ch="0"] .ch-0, .stage[data-ch="1"] .ch-1, .stage[data-ch="2"] .ch-2 { opacity: 1; visibility: visible; transform: none; transition: opacity .7s var(--ease) .35s, transform .7s var(--ease) .35s, visibility 0s; }
   .rail { position: absolute; z-index: 2; right: var(--pad); top: 50%; transform: translateY(-50%); display: grid; gap: 1.1rem; }
   .rail i { display: block; width: 2px; height: 46px; background: var(--line); transition: background-color .5s, height .5s var(--ease); }
   .stage[data-ch="0"] .rail i:nth-child(1), .stage[data-ch="1"] .rail i:nth-child(2), .stage[data-ch="2"] .rail i:nth-child(3) { background: var(--accent); height: 72px; }
@@ -195,7 +199,7 @@
     .stage .wrap { align-items: flex-end; padding-bottom: 3rem; }
     .stage .scrim { background: linear-gradient(0deg, rgba(11,12,14,.95) 0%, rgba(11,12,14,.5) 50%, rgba(11,12,14,.2) 100%); }
     .rail, .hero-meta { display: none; }
-    .ch-stack { min-height: 300px; }
+
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -206,17 +210,37 @@
     .fill { transition: none; transform: none !important; }
     .chapters { height: auto; }
     .stage { position: relative; height: auto; padding: 6rem 0; }
-    .ch-stack { position: relative; min-height: 0; }
-    .ch { position: relative; opacity: 1; transform: none; margin-bottom: 3rem; }
+    .ch-stack { display: block; }
+    .ch { position: relative; grid-area: auto; opacity: 1; visibility: visible; transform: none; margin-bottom: 3rem; }
     .rail { display: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
     .split .word > span { transform: none !important; transition: none; }
     .btn, summary::after { transition: none; }
     .sw { opacity: 1 !important; }
   }
+/* Skip link */
+  .skip { position: absolute; left: 1rem; top: -120px; z-index: 200; background: var(--ink); color: var(--bg); padding: .7rem 1rem; text-decoration: none; font: 500 .9rem/1 var(--sans); }
+  .skip:focus { top: 1rem; }
+
+  /* Site footer */
+  .site-foot { padding: 4.5rem 0 2rem; border-top: 1px solid var(--line); background: linear-gradient(180deg, var(--bg), #08090a); }
+  .foot-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .foot-grid { grid-template-columns: 1.4fr 1fr 1fr; align-items: start; } }
+  .foot-brand p { margin: .9rem 0 0; color: var(--mute); max-width: 36ch; font-size: .92rem; }
+  .foot-nav, .foot-links { display: grid; gap: .7rem; align-content: start; }
+  .foot-nav a, .foot-links a { color: var(--mute); text-decoration: none; font-size: .95rem; width: fit-content; transition: color .2s; }
+  .foot-nav a:hover, .foot-links a:hover { color: var(--ink); }
+  .foot-legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .foot-legal small { display: block; max-width: 90ch; color: var(--dim); font-size: .78rem; line-height: 1.6; }
 </style>
+<noscript><style>
+  #loader { display: none !important; }
+  .reveal, .split .word > span, .w > span { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .kicker, .row, .concept-tag, .fill { opacity: 1 !important; }
+</style></noscript>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 
 <div id="loader" role="status" aria-live="polite">
   <div class="ld-mark">BMW <em>Atelier</em></div>
@@ -232,8 +256,9 @@
       <a href="#chapters">Anatomy</a>
       <a href="#process">Process</a>
       <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <a class="btn" href="https://ghaidak.com" rel="noopener">Visit ghaidak.com</a>
+    <a class="btn" href="#contact">Get in touch</a>
   </div>
 </header>
 
@@ -242,15 +267,12 @@
   <section class="hero" aria-label="Introduction">
     <video class="fill" data-video muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="scrim"></div>
-    <div class="hero-meta" aria-hidden="true"><span>Portfolio concept Nº 001</span><span>By Ghaidak</span></div>
     <div class="wrap hero-inner">
-      <p class="kicker eyebrow">Coachbuilding concept</p>
       <h1>
         <span class="w" style="--i:0"><span>Your company,</span></span>
         <span class="w" style="--i:1"><span><em>specified</em> to the</span></span>
         <span class="w" style="--i:2"><span>millimetre.</span></span>
       </h1>
-      <p class="concept-tag">Portfolio concept study · Not affiliated with or endorsed by BMW AG</p>
       <div class="wrap row" style="padding:0">
         <p>BMW Atelier is a design concept by Ghaidak. It starts from a current BMW M flagship and reimagines the interior, finish and insignia around a brand's identity.</p>
         <a class="btn" href="https://ghaidak.com" rel="noopener">Visit ghaidak.com</a>
@@ -332,11 +354,25 @@
 
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <span class="mark">BMW <em>Atelier</em></span>
-    <nav aria-label="Site"><a href="https://ghaidak.com" rel="noopener">ghaidak.com</a></nav>
-    <small>Portfolio concept study by Ghaidak. Not affiliated with, sponsored by or endorsed by BMW AG. BMW and related names are trademarks of their owners.</small>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <span class="mark">BMW <em>Atelier</em></span>
+      <p>Portfolio study by Ghaidak, 2026. A coachbuilding concept, from brief to render to build.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#chapters">Anatomy</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="foot-links">
+      <a href="https://ghaidak.com" rel="noopener">ghaidak.com</a>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <small>© 2026 Ghaidak. Portfolio concept study. Not affiliated with, sponsored by or endorsed by BMW AG. BMW and related names are trademarks of their owners.</small>
   </div>
 </footer>
 
@@ -415,9 +451,9 @@
         var cp = clamp(-cr.top / (chapters.offsetHeight - vh));
         stage.dataset.ch = String(Math.min(2, Math.floor(cp * 3)));
         // Seek only on meaningful change to limit decoder work
-        if (scrub.readyState >= 1 && scrub.duration) {
+        if (scrub.readyState >= 2 && scrub.duration && !scrub.seeking) {
           var t = cp * scrub.duration;
-          if (Math.abs(scrub.currentTime - t) > 0.08) scrub.currentTime = t;
+          if (Math.abs(scrub.currentTime - t) > 0.03) scrub.currentTime = t;
         }
       }
 
