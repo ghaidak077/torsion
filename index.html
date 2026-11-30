@@ -98,7 +98,7 @@
 
   /* Chapters: pinned, scrubbed footage */
   .chapters { position: relative; height: 300vh; border-top: 1px solid var(--line); }
-  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0e0f12; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(80% 90% at 60% 40%, #1a1d22 0%, #0e0f12 70%); }
   .stage .fill { opacity: .85; }
   .stage .scrim { background: linear-gradient(90deg, rgba(11,12,14,.92) 0%, rgba(11,12,14,.5) 55%, rgba(11,12,14,.25) 100%); }
   .stage .wrap { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
@@ -422,7 +422,7 @@
       v.load();
     });
     heroVideo.addEventListener('playing', function () { heroEl.classList.add('has-video'); });
-    scrub.addEventListener('loadedmetadata', function () { /* scrub ready */ });
+    scrub.addEventListener('loadeddata', function () { try { scrub.currentTime = 0.01; } catch (e) {} });
     if (reduce) { heroVideo.pause(); document.querySelectorAll('video[data-video]').forEach(function (v) { v.pause(); }); }
 
     // Loader: follows the hero video's buffering, with a time limit
