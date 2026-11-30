@@ -231,6 +231,26 @@
     .split .word > span { transform: none !important; transition: none; }
     .fill { transform: none !important; }
   }
+  /* Atmosphere: layered gradients and a faint drafting grid behind the sections */
+  body { background: radial-gradient(120% 70% at 50% -10%, #171a1e 0%, var(--bg) 60%) fixed; }
+  .intro { background:
+      radial-gradient(60% 70% at 88% 8%, rgba(143,179,232,.11), transparent 70%),
+      radial-gradient(45% 60% at 0% 100%, rgba(214,190,140,.06), transparent 70%); }
+  .std { background-image:
+      linear-gradient(rgba(238,233,223,.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(238,233,223,.032) 1px, transparent 1px),
+      linear-gradient(180deg, var(--bg) 0%, #0f1114 50%, var(--bg) 100%);
+    background-size: 96px 96px, 96px 96px, auto; }
+  .marquee { background: linear-gradient(90deg, #111316, #0d0f12 50%, #111316);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .quote-sec { background:
+      radial-gradient(70% 90% at 12% 50%, rgba(143,179,232,.09), transparent 70%),
+      linear-gradient(180deg, #121417 0%, var(--bg) 100%); }
+  .request { background:
+      radial-gradient(60% 80% at 50% 0%, rgba(143,179,232,.08), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, #0d0f12 100%); }
+  footer { background: linear-gradient(180deg, var(--bg) 0%, #08090a 100%); }
 </style>
 </head>
 <body class="loading">
