@@ -82,38 +82,23 @@
   header .btn { min-height: 44px; padding: 0 1.1rem; font-size: .82rem; }
   @media (min-width: 900px) { nav.primary { display: flex; } }
 
-  /* HERO: letterboxed cinematic frame */
-  .hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: radial-gradient(120% 80% at 70% 60%, #1a1d22 0%, var(--bg) 60%); }
+  /* HERO: letterboxed cinematic frame. Copy sits in the flow, clear of the letterbox bars. */
+  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: calc(11svh + 5.5rem) 0 calc(11svh + 1.5rem); overflow: hidden; background: radial-gradient(120% 80% at 70% 60%, #1a1d22 0%, var(--bg) 60%); }
   .lb { position: absolute; left: 0; right: 0; height: 11svh; background: #000; z-index: 5; animation: lb 1.6s var(--ease) .1s both; }
   .lb.top { top: 0; transform-origin: top; }
   .lb.bot { bottom: 0; transform-origin: bottom; }
   @keyframes lb { from { transform: scaleY(1); } to { transform: scaleY(0); } }
-  .hero-top { position: absolute; top: 0; left: 0; right: 0; padding-top: calc(68px + 4svh); z-index: 3; }
-  .hero-top .wrap { display: grid; gap: 2rem; }
-  @media (min-width: 900px) { .hero-top .wrap { grid-template-columns: 1fr; } }
-  h1 { margin: 1.25rem 0 0; font: 300 clamp(3rem, 7.4vw, 7rem)/.94 var(--display); letter-spacing: -.025em; max-width: 13ch; text-shadow: 0 2px 40px rgba(0,0,0,.45); }
+  .hero-top { position: relative; z-index: 3; }
+  h1 { margin: 1.25rem 0 0; font: 300 clamp(2.8rem, 6.2vw, 5.8rem)/.96 var(--display); letter-spacing: -.025em; max-width: 14ch; text-shadow: 0 2px 40px rgba(0,0,0,.45); }
   h1 em { font-style: italic; color: #d4cec1; }
   .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
   .w > span { display: inline-block; transform: translateY(105%); animation: rise 1.3s var(--ease) forwards; animation-delay: calc(.35s + var(--i) * .09s); }
   @keyframes rise { to { transform: none; } }
-  .hero-side { max-width: 42ch; margin-top: 2.5rem; display: grid; gap: 1.75rem; justify-items: start; opacity: 0; animation: fade 1.2s var(--ease) 1.4s forwards; }
+  .hero-side { max-width: 42ch; margin-top: 1.75rem; display: grid; gap: 1.75rem; justify-items: start; opacity: 0; animation: fade 1.2s var(--ease) 1.4s forwards; }
   .hero-side p { margin: 0; color: #d9d4c8; font-size: clamp(1.02rem, 1.3vw, 1.16rem); text-shadow: 0 1px 18px rgba(0,0,0,.6); }
   .hero-side .btn { min-width: 220px; }
   @keyframes fade { to { opacity: 1; } }
-
-  /* The drawn car */
-  .car { position: absolute; left: 50%; bottom: 16svh; transform: translateX(-50%); width: min(1100px, 94vw); z-index: 2; overflow: visible; }
-  .car .ln { fill: none; stroke: var(--ink); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-  .car .soft { fill: none; stroke: var(--mute); stroke-width: 1; opacity: .45; vector-effect: non-scaling-stroke; }
-  .car .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.8s var(--ease) forwards; }
-  .car .d1 { animation-delay: .2s; } .car .d2 { animation-delay: .5s; } .car .d3 { animation-delay: .9s; } .car .d4 { animation-delay: 1.3s; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  .car .body-fill { fill: rgba(238,233,223,.035); opacity: 0; animation: fade 1.4s 2.6s forwards; }
-  .car .sweep { animation: sweep 6.5s var(--ease) 3.2s infinite; }
-  @keyframes sweep { 0% { transform: translateX(-420px); } 55%, 100% { transform: translateX(1500px); } }
-  .car .wheel-spin { transform-box: fill-box; transform-origin: center; }
-  .car-ground { position: absolute; left: 50%; bottom: 15svh; transform: translateX(-50%); width: min(980px, 90vw); height: 40px; background: radial-gradient(50% 50% at 50% 50%, rgba(143,179,232,.18), transparent 70%); z-index: 1; opacity: 0; animation: fade 2s 2.4s forwards; }
-  .hero-foot { position: absolute; left: 0; right: 0; bottom: calc(11svh + 1.5rem); z-index: 4; }
+  .hero-foot { position: relative; z-index: 3; }
   .hero-foot .wrap { display: flex; justify-content: space-between; align-items: center; }
   .scroll-cue { font: 500 .7rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); display: flex; align-items: center; gap: .9rem; }
   .scroll-cue::after { content: ""; width: 56px; height: 1px; background: var(--mute); animation: cue 2.4s var(--ease) infinite; transform-origin: left; }
