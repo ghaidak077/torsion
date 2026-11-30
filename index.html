@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BMW Atelier | Commissioned Brand Vehicles</title>
+<meta name="description" content="A concept coachbuilding programme that turns a current BMW M flagship into a bespoke expression of your company's brand.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Inter+Tight:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0c0e; --surface: #131518; --ink: #eee9df; --mute: #a29e94; --dim: #6f6c65;
+    --line: rgba(238,233,223,.14); --accent: #8fb3e8; --warm: #f1e3c2;
+    --display: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+    --ease: cubic-bezier(.2,.7,.1,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+  .eyebrow { font: 500 .75rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.75rem; background: var(--ink); color: var(--bg); text-decoration: none; font: 500 .9rem/1 var(--sans); border: 0; cursor: pointer; transition: background-color .3s var(--ease), color .3s var(--ease), box-shadow .3s; }
+  .btn:hover { background: var(--accent); }
+  .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .btn-ghost:hover { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+  /* Real footage. If the video fails to load, the drawn car stays as the fallback. */
+  .hero-video, .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .hero-video { z-index: 0; opacity: 0; filter: grayscale(.2) contrast(1.06) brightness(.8); transition: opacity 1.6s var(--ease); }
+  .hero.has-video .hero-video { opacity: 1; }
+  .hero.has-video .car, .hero.has-video .car-ground { display: none; }
+  .bg-video { z-index: 0; opacity: .45; filter: grayscale(.3) brightness(.7); }
+  .shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(11,12,14,.92) 0%, rgba(11,12,14,.6) 45%, rgba(11,12,14,.25) 100%); }
+  .hero .shade { background: linear-gradient(180deg, rgba(11,12,14,.5) 0%, rgba(11,12,14,.1) 40%, rgba(11,12,14,.9) 100%); }
+  .quote-sec, .request { position: relative; overflow: hidden; }
+  .quote-sec > .wrap, .request > .wrap, .stage > .wrap { position: relative; z-index: 2; }
+  .stage.has-video .stage-car svg { display: none; }
+
+  /* Film grain over the whole page */
+  body::after {
+    content: ""; position: fixed; inset: -50%; z-index: 50; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain 1.2s steps(6) infinite;
+  }
+  @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+
+  /* Header */
+  header { position: fixed; inset: 0 0 auto; z-index: 20; height: 68px; display: flex; align-items: center; transition: background-color .4s, border-color .4s; border-bottom: 1px solid transparent; }
+  header.solid { background: rgba(11,12,14,.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--line); }
+  header .wrap { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+  .mark { font: 400 1.4rem/1 var(--display); text-decoration: none; }
+  .mark em { color: var(--mute); }
+  nav.primary { display: none; gap: 2.25rem; }
+  nav.primary a { font-size: .9rem; color: var(--mute); text-decoration: none; transition: color .2s; }
+  nav.primary a:hover { color: var(--ink); }
+  header .btn { min-height: 44px; padding: 0 1.1rem; font-size: .82rem; }
+  @media (min-width: 900px) { nav.primary { display: flex; } }
+
+  /* HERO: letterboxed cinematic frame */
+  .hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: radial-gradient(120% 80% at 70% 60%, #1a1d22 0%, var(--bg) 60%); }
+  .lb { position: absolute; left: 0; right: 0; height: 11svh; background: #000; z-index: 5; animation: lb 1.6s var(--ease) .1s both; }
+  .lb.top { top: 0; transform-origin: top; }
+  .lb.bot { bottom: 0; transform-origin: bottom; }
+  @keyframes lb { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+  .hero-top { position: absolute; top: 0; left: 0; right: 0; padding-top: calc(68px + 4svh); z-index: 3; }
+  .hero-top .wrap { display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .hero-top .wrap { grid-template-columns: 1fr auto; align-items: end; } }
+  h1 { margin: 1.25rem 0 0; font: 300 clamp(3rem, 8.6vw, 8.2rem)/.92 var(--display); letter-spacing: -.025em; max-width: 12ch; }
+  h1 em { font-style: italic; color: var(--mute); }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+  .w > span { display: inline-block; transform: translateY(105%); animation: rise 1.3s var(--ease) forwards; animation-delay: calc(.35s + var(--i) * .09s); }
+  @keyframes rise { to { transform: none; } }
+  .hero-side { max-width: 34ch; display: grid; gap: 1.5rem; justify-items: start; opacity: 0; animation: fade 1.2s var(--ease) 1.4s forwards; }
+  .hero-side p { margin: 0; color: var(--mute); font-size: clamp(1rem, 1.25vw, 1.1rem); }
+  .hero-side .btn { min-width: 220px; }
+  @keyframes fade { to { opacity: 1; } }
+
+  /* The drawn car */
+  .car { position: absolute; left: 50%; bottom: 16svh; transform: translateX(-50%); width: min(1100px, 94vw); z-index: 2; overflow: visible; }
+  .car .ln { fill: none; stroke: var(--ink); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  .car .soft { fill: none; stroke: var(--mute); stroke-width: 1; opacity: .45; vector-effect: non-scaling-stroke; }
+  .car .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.8s var(--ease) forwards; }
+  .car .d1 { animation-delay: .2s; } .car .d2 { animation-delay: .5s; } .car .d3 { animation-delay: .9s; } .car .d4 { animation-delay: 1.3s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .car .body-fill { fill: rgba(238,233,223,.035); opacity: 0; animation: fade 1.4s 2.6s forwards; }
+  .car .sweep { animation: sweep 6.5s var(--ease) 3.2s infinite; }
+  @keyframes sweep { 0% { transform: translateX(-420px); } 55%, 100% { transform: translateX(1500px); } }
+  .car .wheel-spin { transform-box: fill-box; transform-origin: center; }
+  .car-ground { position: absolute; left: 50%; bottom: 15svh; transform: translateX(-50%); width: min(980px, 90vw); height: 40px; background: radial-gradient(50% 50% at 50% 50%, rgba(143,179,232,.18), transparent 70%); z-index: 1; opacity: 0; animation: fade 2s 2.4s forwards; }
+  .hero-foot { position: absolute; left: 0; right: 0; bottom: calc(11svh + 1.5rem); z-index: 4; }
+  .hero-foot .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .scroll-cue { font: 500 .7rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); display: flex; align-items: center; gap: .9rem; }
+  .scroll-cue::after { content: ""; width: 56px; height: 1px; background: var(--mute); animation: cue 2.4s var(--ease) infinite; transform-origin: left; }
+  @keyframes cue { 0% { transform: scaleX(0); } 50% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+
+  /* Statement with scroll-linked word reveal */
+  .statement-sec { padding: clamp(7rem, 16vw, 13rem) 0; }
+  .statement { margin: 0; font: 300 clamp(2.2rem, 5.6vw, 5.2rem)/1.08 var(--display); letter-spacing: -.02em; max-width: 20ch; }
+  .sw { opacity: .18; transition: opacity .25s linear; }
+  .statement em .sw { font-style: italic; }
+  .lede { margin: 2.5rem 0 0; color: var(--mute); font-size: clamp(1.02rem, 1.4vw, 1.2rem); max-width: 52ch; }
+
+  /* Chapters: pinned stage */
+  .chapters { position: relative; height: 320vh; border-top: 1px solid var(--line); }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-items: center; background: radial-gradient(90% 70% at 65% 50%, #16191d 0%, var(--bg) 70%); }
+  .stage .wrap { width: 100%; display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 900px) { .stage .wrap { grid-template-columns: 5fr 7fr; gap: 4rem; } }
+  .ch-text { position: relative; min-height: 300px; }
+  .ch { position: absolute; top: 0; left: 0; right: 0; opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .ch h2 { margin: 1rem 0 1rem; font: 300 clamp(2.4rem, 4.8vw, 4.4rem)/1.02 var(--display); letter-spacing: -.02em; }
+  .ch p { margin: 0; color: var(--mute); max-width: 40ch; font-size: clamp(1rem, 1.2vw, 1.1rem); }
+  .ch .idx { font: 300 1rem/1 var(--display); color: var(--accent); display: block; margin-bottom: 1rem; }
+  .stage[data-ch="0"] .ch-0, .stage[data-ch="1"] .ch-1, .stage[data-ch="2"] .ch-2 { opacity: 1; transform: none; }
+  .progress { display: flex; gap: .5rem; margin-top: 3rem; }
+  .progress i { flex: 1; max-width: 90px; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+  .progress i::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+  .stage[data-ch="0"] .p-0::after, .stage[data-ch="1"] .p-0::after, .stage[data-ch="1"] .p-1::after, .stage[data-ch="2"] .p-0::after, .stage[data-ch="2"] .p-1::after, .stage[data-ch="2"] .p-2::after { transform: scaleX(1); }
+  .stage-car { position: relative; }
+  .stage-car svg { width: 100%; height: auto; overflow: visible; }
+  .stage-car .ln { fill: none; stroke: var(--ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .stage-car .soft { fill: none; stroke: var(--mute); stroke-width: 1; opacity: .4; vector-effect: non-scaling-stroke; }
+  .stage-car .body-fill { fill: rgba(238,233,223,.03); }
+  .co { opacity: 0; transition: opacity .6s var(--ease); }
+  .co .dot { fill: var(--accent); }
+  .co .pulse { fill: none; stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; animation: ping 2.2s var(--ease) infinite; transform-box: fill-box; transform-origin: center; }
+  .co .leader { stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; fill: none; }
+  .co text { fill: var(--ink); font: 400 15px var(--sans); }
+  .co text.tag { fill: var(--mute); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+  @keyframes ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+  .stage[data-ch="0"] .co-0, .stage[data-ch="1"] .co-1, .stage[data-ch="2"] .co-2 { opacity: 1; }
+  .spot { fill: url(#spotG); opacity: .9; transition: transform 1.1s var(--ease); }
+  .stage[data-ch="1"] .spot { transform: translate(-330px, 40px); }
+  .stage[data-ch="2"] .spot { transform: translate(300px, 30px); }
+  @media (prefers-reduced-motion: reduce) { .hero .eyebrow { opacity: 1 !important; } }
+
+  /* Process */
+  section.std { padding: clamp(6rem, 13vw, 10rem) 0; border-top: 1px solid var(--line); }
+  h2.big { margin: 1rem 0 0; font: 300 clamp(2.4rem, 5vw, 4.4rem)/1.04 var(--display); letter-spacing: -.02em; }
+  .timeline { position: relative; margin: 4.5rem 0 0; padding: 0; list-style: none; display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .timeline { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--line); }
+  .timeline::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--accent); transform: scaleX(var(--fill, 0)); transform-origin: left; display: none; }
+  @media (min-width: 900px) { .timeline::after { display: block; } }
+  .step { position: relative; padding-top: 2.5rem; }
+  .step::before { content: ""; position: absolute; top: 0; left: 0; width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--accent); background: var(--bg); }
+  .step .when { font: 500 .72rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .step h3 { margin: 1rem 0 .6rem; font: 400 1.7rem/1.2 var(--display); }
+  .step p { margin: 0; color: var(--mute); max-width: 36ch; }
+
+  /* Pull quote */
+  .quote-sec { padding: clamp(6rem, 13vw, 10rem) 0; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .quote { margin: 0; font: 300 italic clamp(2rem, 4.4vw, 3.8rem)/1.15 var(--display); max-width: 26ch; }
+  .quote-note { margin-top: 2rem; color: var(--dim); font-size: .85rem; }
+
+  /* FAQ */
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 1.6rem 0; font: 400 clamp(1.15rem, 1.8vw, 1.45rem)/1.3 var(--display); transition: color .2s; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; flex: none; font: 300 1.8rem/1 var(--sans); color: var(--mute); transition: transform .4s var(--ease); }
+  details[open] summary::after { transform: rotate(45deg); }
+  summary:hover { color: var(--accent); }
+  details p { margin: 0 0 1.75rem; color: var(--mute); max-width: 62ch; }
+
+  /* Request */
+  .request { position: relative; overflow: hidden; border-top: 1px solid var(--line); padding: clamp(6rem, 13vw, 10rem) 0; }
+  .request::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(900px, 120vw); height: 500px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(143,179,232,.10), transparent); pointer-events: none; }
+  .request-grid { position: relative; display: grid; gap: 3.5rem; }
+  @media (min-width: 900px) { .request-grid { grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; } }
+  .request-grid .lede { margin-top: 1.5rem; }
+  form { display: grid; gap: 1.5rem; }
+  .field { display: grid; gap: .5rem; }
+  .field label { font: 500 .72rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .field input, .field select { font: 400 1.1rem/1.4 var(--sans); color: var(--ink); background: transparent; width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .85rem 0; appearance: none; }
+  .field select { background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%); background-position: calc(100% - 10px) 55%, calc(100% - 5px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .field select option { background: var(--surface); color: var(--ink); }
+  .field input::placeholder { color: var(--dim); }
+  .field input:focus, .field select:focus { outline: none; border-bottom-color: var(--accent); }
+  .field .bad { border-bottom-color: #d98b7a; }
+  .form-note { font-size: .8rem; color: var(--mute); margin: 0; }
+  .success { display: none; color: var(--accent); margin: 0; }
+  .hp { position: absolute; left: -9999px; }
+
+  footer { padding: 3rem 0; border-top: 1px solid var(--line); }
+  .foot { display: flex; flex-direction: column; gap: 1.5rem; justify-content: space-between; }
+  @media (min-width: 900px) { .foot { flex-direction: row; align-items: center; } }
+  .foot nav { display: flex; gap: 1.5rem; }
+  .foot a { color: var(--mute); text-decoration: none; font-size: .88rem; }
+  .foot a:hover { color: var(--ink); }
+  .foot small { color: var(--mute); font-size: .8rem; max-width: 46ch; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Mobile stage: car on top, copy beneath */
+  @media (max-width: 899px) {
+    .stage { grid-template-rows: auto 1fr; align-content: center; }
+    .stage .wrap { gap: 1rem; }
+    .ch-text { min-height: 220px; }
+    .ch h2 { font-size: clamp(2rem, 8vw, 2.6rem); }
+    .progress { margin-top: 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    body::after, .car *, .car-ground, .lb, .w > span, .hero-side, .scroll-cue::after, .co .pulse { animation: none !important; }
+    .car .draw { stroke-dashoffset: 0; }
+    .car .body-fill, .car-ground, .hero-side { opacity: 1; }
+    .w > span { transform: none; }
+    .chapters { height: auto; }
+    .stage { position: relative; height: auto; padding: 5rem 0; }
+    .ch { position: relative; opacity: 1; transform: none; margin-bottom: 2.5rem; }
+    .ch-text { min-height: 0; }
+    .ch-text .ch + .ch { margin-top: 0; }
+    .progress { display: none; }
+    .co { opacity: 1; }
+    .sw { opacity: 1; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header id="top-bar">
+  <div class="wrap">
+    <a class="mark" href="#top">BMW <em>Atelier</em></a>
+    <nav class="primary" aria-label="Primary">
+      <a href="#chapters">Anatomy</a>
+      <a href="#process">Process</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="btn" href="#request">Request consultation</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Introduction">
+    <video class="hero-video" data-video muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="shade"></div>
+    <div class="lb top"></div>
+    <div class="lb bot"></div>
+    <div class="car-ground" aria-hidden="true"></div>
+
+    <div class="hero-top">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow" style="opacity:0;animation:fade 1s .2s forwards">Commissioned brand vehicles</p>
+          <h1 aria-label="Your company, specified to the millimetre.">
+            <span class="w" style="--i:0"><span>Your</span></span>
+            <span class="w" style="--i:1"><span>company,</span></span>
+            <span class="w" style="--i:2"><span><em>specified</em></span></span>
+            <span class="w" style="--i:3"><span>to</span></span>
+            <span class="w" style="--i:4"><span>the</span></span>
+            <span class="w" style="--i:5"><span>millimetre.</span></span>
+          </h1>
+        </div>
+        <div class="hero-side">
+          <p>BMW Atelier is a concept coachbuilding programme. We start from a current BMW M flagship and commission the interior, finish and insignia around your brand.</p>
+          <a class="btn" href="#request">Start a commission</a>
+        </div>
+      </div>
+    </div>
+
+    <svg class="car" viewBox="0 0 1000 380" role="img" aria-label="Line drawing of a BMW M coupé">
+      <defs>
+        <linearGradient id="sweepG" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#f1e3c2" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#f1e3c2" stop-opacity=".32"/>
+          <stop offset="1" stop-color="#f1e3c2" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="clipCar"><path d="M70 262 L70 226 Q74 206 110 200 L230 182 Q300 110 420 102 L630 100 Q712 104 780 170 L868 188 Q930 198 934 240 L934 262 Q934 276 920 276 L80 276 Q70 276 70 262 Z"/></clipPath>
+      </defs>
+      <!-- body -->
+      <path class="ln draw d1" pathLength="1" d="M70 262 L70 226 Q74 206 110 200 L230 182 Q300 110 420 102 L630 100 Q712 104 780 170 L868 188 Q930 198 934 240 L934 262 Q934 276 920 276 L80 276 Q70 276 70 262 Z"/>
+      <path class="body-fill" d="M70 262 L70 226 Q74 206 110 200 L230 182 Q300 110 420 102 L630 100 Q712 104 780 170 L868 188 Q930 198 934 240 L934 262 Q934 276 920 276 L80 276 Q70 276 70 262 Z"/>
+      <!-- greenhouse and glass -->
+      <path class="ln draw d2" pathLength="1" d="M300 184 Q340 128 430 118 L620 116 Q700 120 752 178 Z"/>
+      <path class="soft draw d3" pathLength="1" d="M338 178 Q368 140 436 132 L600 130 Q664 134 706 178 Z"/>
+      <path class="soft draw d3" pathLength="1" d="M520 196 L520 276"/>
+      <path class="soft draw d4" pathLength="1" d="M120 236 Q400 222 880 226"/>
+      <!-- wheels -->
+      <circle class="ln draw d3" pathLength="1" cx="230" cy="276" r="58"/>
+      <circle class="ln draw d4" pathLength="1" cx="800" cy="276" r="58"/>
+      <circle class="soft draw d4" pathLength="1" cx="230" cy="276" r="28"/>
+      <circle class="soft draw d4" pathLength="1" cx="800" cy="276" r="28"/>
+      <!-- light sweep clipped to the body -->
+      <g clip-path="url(#clipCar)">
+        <rect class="sweep" x="0" y="80" width="260" height="220" fill="url(#sweepG)"/>
+      </g>
+    </svg>
+
+    <div class="hero-foot">
+      <div class="wrap">
+        <span class="scroll-cue">Scroll to see the anatomy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="statement-sec" aria-label="The problem">
+    <div class="wrap">
+      <p class="statement" id="statement">
+        <span class="sw">A</span> <span class="sw">flagship</span> <span class="sw">is</span> <span class="sw">the</span> <span class="sw">one</span> <span class="sw">thing</span> <span class="sw">you</span> <span class="sw">use</span> <span class="sw">every</span> <span class="sw">day</span> <span class="sw">that</span> <span class="sw">nobody</span> <span class="sw">else</span> <span class="sw">has</span> <span class="sw">specified</span> <span class="sw">for</span> <span class="sw">you.</span> <em><span class="sw">It</span> <span class="sw">should</span> <span class="sw">be.</span></em>
+      </p>
+      <p class="lede reveal">Off-the-shelf luxury reads as anonymous from the driver's seat. A commissioned vehicle carries your identity in the materials you touch, the light you see and the marks on the body.</p>
+    </div>
+  </section>
+
+  <!-- CHAPTERS: pinned anatomy -->
+  <section class="chapters" id="chapters" aria-label="Anatomy of a commission">
+    <div class="stage" data-ch="0">
+      <video class="bg-video" data-video muted playsinline preload="auto" aria-hidden="true" style="opacity:.7"></video>
+      <div class="shade"></div>
+      <div class="wrap">
+        <div class="ch-text">
+          <div class="ch ch-0">
+            <span class="idx">01</span>
+            <h2>The cabin, <em style="font-style:italic;color:var(--mute)">your way.</em></h2>
+            <p>Merino leather and stitching matched to your brand's colour values. Ambient light tuned to the same palette, so the interior reads as yours from the first step inside.</p>
+          </div>
+          <div class="ch ch-1">
+            <span class="idx">02</span>
+            <h2>Marks, <em style="font-style:italic;color:var(--mute)">in metal.</em></h2>
+            <p>Your insignia crafted in titanium and set into the body at the front and the rear, in the exact finish your guidelines specify.</p>
+          </div>
+          <div class="ch ch-2">
+            <span class="idx">03</span>
+            <h2>Coverage, <em style="font-style:italic;color:var(--mute)">in writing.</em></h2>
+            <p>Before any work begins, we confirm in writing how each modification affects your BMW warranty, under BMW AG's published terms.</p>
+          </div>
+        </div>
+        <div class="stage-car">
+          <svg viewBox="0 0 1000 380" role="img" aria-label="Annotated line drawing of the commissioned vehicle">
+            <defs>
+              <radialGradient id="spotG"><stop offset="0" stop-color="#8fb3e8" stop-opacity=".16"/><stop offset="1" stop-color="#8fb3e8" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle class="spot" cx="520" cy="170" r="260"/>
+            <path class="ln" d="M70 262 L70 226 Q74 206 110 200 L230 182 Q300 110 420 102 L630 100 Q712 104 780 170 L868 188 Q930 198 934 240 L934 262 Q934 276 920 276 L80 276 Q70 276 70 262 Z"/>
+            <path class="body-fill" d="M70 262 L70 226 Q74 206 110 200 L230 182 Q300 110 420 102 L630 100 Q712 104 780 170 L868 188 Q930 198 934 240 L934 262 Q934 276 920 276 L80 276 Q70 276 70 262 Z"/>
+            <path class="ln" d="M300 184 Q340 128 430 118 L620 116 Q700 120 752 178 Z"/>
+            <path class="soft" d="M338 178 Q368 140 436 132 L600 130 Q664 134 706 178 Z"/>
+            <path class="soft" d="M520 196 L520 276"/>
+            <path class="soft" d="M120 236 Q400 222 880 226"/>
+            <circle class="ln" cx="230" cy="276" r="58"/>
+            <circle class="ln" cx="800" cy="276" r="58"/>
+            <circle class="soft" cx="230" cy="276" r="28"/>
+            <circle class="soft" cx="800" cy="276" r="28"/>
+
+            <!-- callout 0: cabin -->
+            <g class="co co-0">
+              <path class="leader" d="M520 170 L560 84 L640 84"/>
+              <circle class="dot" cx="520" cy="170" r="4"/>
+              <circle class="pulse" cx="520" cy="170" r="8"/>
+              <text class="tag" x="650" y="70">Interior</text>
+              <text x="650" y="92">Merino, brand-matched stitching</text>
+            </g>
+            <!-- callout 1: insignia -->
+            <g class="co co-1">
+              <path class="leader" d="M92 236 L140 330 L230 330"/>
+              <circle class="dot" cx="92" cy="236" r="4"/>
+              <circle class="pulse" cx="92" cy="236" r="8"/>
+              <text class="tag" x="240" y="322">Insignia</text>
+              <text x="240" y="344">Titanium, in your mark</text>
+            </g>
+            <!-- callout 2: warranty -->
+            <g class="co co-2">
+              <path class="leader" d="M868 188 L940 90 L900 90"/>
+              <circle class="dot" cx="868" cy="188" r="4"/>
+              <circle class="pulse" cx="868" cy="188" r="8"/>
+              <text class="tag" x="890" y="74" style="text-anchor:end">Warranty</text>
+              <text x="890" y="46" style="text-anchor:end">Confirmed in writing</text>
+            </g>
+          </svg>
+          <div class="progress" aria-hidden="true"><i class="p-0"></i><i class="p-1"></i><i class="p-2"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="std" id="process">
+    <div class="wrap">
+      <div class="reveal"><span class="eyebrow">Process</span>
+        <h2 class="big">From brief to driveway, in three stages.</h2></div>
+      <ol class="timeline" id="timeline">
+        <li class="step reveal">
+          <span class="when">Stage one</span>
+          <h3>Consultation</h3>
+          <p>We review your brand guidelines with your leadership team and agree the brief in writing.</p>
+        </li>
+        <li class="step reveal">
+          <span class="when">Stage two</span>
+          <h3>Digital rendition</h3>
+          <p>You approve materials and colours on photorealistic renders before anything is cut or dyed.</p>
+        </li>
+        <li class="step reveal">
+          <span class="when">Stage three</span>
+          <h3>Build</h3>
+          <p>Your vehicle enters production. Typical build time is 12 to 16 weeks, confirmed per commission.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-sec">
+    <video class="bg-video" data-video muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="shade"></div>
+    <div class="wrap">
+      <p class="quote reveal">"Our headquarters took years to design. The car I drive every day should carry the same care."</p>
+      <p class="quote-note reveal">Placeholder for a client quote. Replace with a real, approved testimonial before launch.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="std" id="questions">
+    <div class="wrap" style="max-width:960px">
+      <div class="reveal"><span class="eyebrow">Questions</span>
+        <h2 class="big">Answers before you ask.</h2></div>
+      <div style="margin-top:3rem">
+        <details class="reveal">
+          <summary>Does this affect my factory warranty?</summary>
+          <p>We confirm warranty coverage in writing for each commission, before work begins, and align every modification with BMW AG's published terms.</p>
+        </details>
+        <details class="reveal">
+          <summary>Can you match our brand colours?</summary>
+          <p>Yes. Send your brand guidelines with hex or Pantone values, and we match stitching, trim and lighting as closely as the available materials allow. Your approval on the digital rendition comes before any work starts.</p>
+        </details>
+        <details class="reveal">
+          <summary>What does a commission cost?</summary>
+          <p>Cost depends on the base vehicle, the materials and the scope of engineering work. We quote each commission after consultation. A deposit is due when you approve the digital rendition; terms are set out in your proposal.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUEST -->
+  <section class="request" id="request">
+    <video class="bg-video" data-video muted autoplay loop playsinline preload="metadata" aria-hidden="true" style="opacity:.3"></video>
+    <div class="shade"></div>
+    <div class="wrap request-grid">
+      <div class="reveal">
+        <span class="eyebrow">Request</span>
+        <h2 class="big">Start with a conversation.</h2>
+        <p class="lede">Commissions are limited each calendar year. Tell us who you are and which model you have in mind, and we will reply within two working days.</p>
+      </div>
+      <div class="reveal">
+        <form id="request-form" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe">
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com">
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" autocomplete="organization" required placeholder="Company name">
+          </div>
+          <div class="field">
+            <label for="model">Model of interest</label>
+            <select id="model" name="model">
+              <option value="">Not sure yet</option>
+              <option>BMW M3</option>
+              <option>BMW M5</option>
+              <option>BMW M8</option>
+              <option>BMW X5 M</option>
+            </select>
+          </div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Request consultation</button>
+          <p class="form-note">We use your details only to reply to this request.</p>
+          <p class="success" role="status" id="success">Thank you. We will reply within two working days.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mark">BMW <em>Atelier</em></span>
+    <nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a></nav>
+    <small>Concept only. BMW Atelier is not affiliated with or endorsed by BMW AG.</small>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // ONE PATH FOR THE VIDEO. Relative to the page, so keep the assets folder beside this file.
+    var VIDEO_SRC = 'assets/video/video.mp4';
+
+    var heroEl = document.querySelector('.hero');
+    var heroVideo = heroEl.querySelector('video');
+    var stageEl = document.querySelector('.stage');
+    var scrubVideo = stageEl.querySelector('video');
+
+    document.querySelectorAll('video[data-video]').forEach(function (v) {
+      v.muted = true;
+      v.src = VIDEO_SRC;
+      v.load();
+    });
+    heroVideo.addEventListener('playing', function () { heroEl.classList.add('has-video'); });
+    scrubVideo.addEventListener('loadedmetadata', function () { stageEl.classList.add('has-video'); });
+    scrubVideo.addEventListener('error', function () { stageEl.classList.remove('has-video'); });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      heroVideo.pause();
+      document.querySelectorAll('video.bg-video').forEach(function (v) { v.pause(); });
+    }
+
+    var bar = document.getElementById('top-bar');
+    var statement = document.querySelectorAll('#statement .sw');
+    var chapters = document.querySelector('.chapters');
+    var stage = document.querySelector('.stage');
+    var timeline = document.getElementById('timeline');
+    var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight;
+      bar.classList.toggle('solid', window.scrollY > vh * 0.8);
+
+      // Statement: words light up as the block passes through the viewport
+      var st = document.getElementById('statement').getBoundingClientRect();
+      var sp = clamp((vh * 0.9 - st.top) / (vh * 0.55));
+      var n = statement.length;
+      for (var i = 0; i < n; i++) {
+        var t = clamp(sp * n - i);
+        statement[i].style.opacity = (0.18 + 0.82 * t).toFixed(3);
+      }
+
+      // Chapters: pinned stage advances on scroll
+      if (!reduce) {
+        var cr = chapters.getBoundingClientRect();
+        var total = chapters.offsetHeight - vh;
+        var cp = clamp(-cr.top / total);
+        var idx = Math.min(2, Math.floor(cp * 3));
+        if (stage.dataset.ch !== String(idx)) stage.dataset.ch = String(idx);
+
+        // Scrub the footage with scroll (only once the video has loaded)
+        if (scrubVideo.readyState >= 1 && scrubVideo.duration) {
+          var target = cp * scrubVideo.duration;
+          if (Math.abs(scrubVideo.currentTime - target) > 0.04) scrubVideo.currentTime = target;
+        }
+      }
+
+      // Timeline fill
+      var tr = timeline.getBoundingClientRect();
+      var tp = clamp((vh * 0.85 - tr.top) / (tr.height + vh * 0.3));
+      timeline.style.setProperty('--fill', tp.toFixed(3));
+    }
+
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+
+    // Reveal on scroll
+    var items = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    // Form (wire the endpoint before launch)
+    var form = document.getElementById('request-form');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.website.value) return;
+      var first = null;
+      form.querySelectorAll('[required]').forEach(function (f) {
+        var ok = f.value.trim() && (f.type !== 'email' || f.checkValidity());
+        f.classList.toggle('bad', !ok);
+        if (!ok && !first) first = f;
+      });
+      if (first) { first.focus(); return; }
+      document.getElementById('success').style.display = 'block';
+      form.querySelector('button').disabled = true;
+    });
+  })();
+</script>
+</body>
+</html>
