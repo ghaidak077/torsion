@@ -32,7 +32,7 @@
 
   /* Real footage. If the video fails to load, the drawn car stays as the fallback. */
   .hero-video, .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-  .hero-video { z-index: 0; opacity: 0; filter: contrast(1.04); transition: opacity 1.6s var(--ease); }
+  .hero-video { z-index: 0; opacity: 0; filter: contrast(1.08) brightness(.68); transition: opacity 1.6s var(--ease); }
   @media (min-width: 900px) {
     .hero-video, .bg-video { object-fit: contain; background: #000; }
   }
@@ -40,7 +40,13 @@
   .hero.has-video .car, .hero.has-video .car-ground { display: none; }
   .bg-video { z-index: 0; opacity: .45; filter: grayscale(.3) brightness(.7); }
   .shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(11,12,14,.92) 0%, rgba(11,12,14,.6) 45%, rgba(11,12,14,.25) 100%); }
-  .hero .shade { background: linear-gradient(180deg, rgba(11,12,14,.5) 0%, rgba(11,12,14,.1) 40%, rgba(11,12,14,.9) 100%); }
+  .hero .shade {
+    background:
+      linear-gradient(90deg, rgba(11,12,14,.94) 0%, rgba(11,12,14,.78) 38%, rgba(11,12,14,.25) 70%, rgba(11,12,14,.45) 100%),
+      linear-gradient(0deg, rgba(11,12,14,.9) 0%, rgba(11,12,14,0) 42%),
+      linear-gradient(180deg, rgba(11,12,14,.75) 0%, rgba(11,12,14,0) 22%);
+  }
+  header:not(.solid) { background: linear-gradient(180deg, rgba(11,12,14,.85), rgba(11,12,14,0)); }
   .quote-sec, .request { position: relative; overflow: hidden; }
   .quote-sec > .wrap, .request > .wrap, .stage > .wrap { position: relative; z-index: 2; }
   .stage.has-video .stage-car svg { display: none; }
@@ -84,14 +90,14 @@
   @keyframes lb { from { transform: scaleY(1); } to { transform: scaleY(0); } }
   .hero-top { position: absolute; top: 0; left: 0; right: 0; padding-top: calc(68px + 4svh); z-index: 3; }
   .hero-top .wrap { display: grid; gap: 2rem; }
-  @media (min-width: 900px) { .hero-top .wrap { grid-template-columns: 1fr auto; align-items: end; } }
-  h1 { margin: 1.25rem 0 0; font: 300 clamp(3rem, 8.6vw, 8.2rem)/.92 var(--display); letter-spacing: -.025em; max-width: 12ch; }
-  h1 em { font-style: italic; color: var(--mute); }
+  @media (min-width: 900px) { .hero-top .wrap { grid-template-columns: 1fr; } }
+  h1 { margin: 1.25rem 0 0; font: 300 clamp(3rem, 7.4vw, 7rem)/.94 var(--display); letter-spacing: -.025em; max-width: 13ch; text-shadow: 0 2px 40px rgba(0,0,0,.45); }
+  h1 em { font-style: italic; color: #d4cec1; }
   .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
   .w > span { display: inline-block; transform: translateY(105%); animation: rise 1.3s var(--ease) forwards; animation-delay: calc(.35s + var(--i) * .09s); }
   @keyframes rise { to { transform: none; } }
-  .hero-side { max-width: 34ch; display: grid; gap: 1.5rem; justify-items: start; opacity: 0; animation: fade 1.2s var(--ease) 1.4s forwards; }
-  .hero-side p { margin: 0; color: var(--mute); font-size: clamp(1rem, 1.25vw, 1.1rem); }
+  .hero-side { max-width: 42ch; margin-top: 2.5rem; display: grid; gap: 1.75rem; justify-items: start; opacity: 0; animation: fade 1.2s var(--ease) 1.4s forwards; }
+  .hero-side p { margin: 0; color: #d9d4c8; font-size: clamp(1.02rem, 1.3vw, 1.16rem); text-shadow: 0 1px 18px rgba(0,0,0,.6); }
   .hero-side .btn { min-width: 220px; }
   @keyframes fade { to { opacity: 1; } }
 
