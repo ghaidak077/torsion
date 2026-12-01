@@ -505,7 +505,7 @@ $("#msg").textContent=CONFIG.message;
 $("#wa").href="https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(CONFIG.message);
 $("#see").href=CONFIG.portfolioUrl;
 /* gx veil: same WebGL shader background as the ghaidak.com hero */
-(()=>{const box=$(".gx"),cv=$(".gx-veil");if(!box||!cv||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+(()=>{const box=document.getElementById("gx-cta"),cv=$(".gx-veil");if(!box||!cv||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 const gl=cv.getContext("webgl",{antialias:false,alpha:true,powerPreference:"low-power"});if(!gl)return;
 const FS=`#ifdef GL_ES
 precision mediump float;
