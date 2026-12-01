@@ -83,7 +83,7 @@ h1 em{font-style:normal;color:var(--acc)}
 h1{font-size:clamp(1.25rem,min(3.4vw,6.5svh),3.4rem);font-weight:400;font-stretch:116%;line-height:1.02}
 h1 em{font-weight:700}
 .ln>span{white-space:nowrap}
-.ln:last-child>span{font-size:min(11vw,25svh);font-weight:600;line-height:.94;letter-spacing:-.035em}
+.ln:last-child>span{font-size:min(11vw,20svh);font-weight:600;line-height:.94;letter-spacing:-.035em}
 @keyframes up{from{transform:translateY(112%);font-stretch:122%}to{transform:none;font-stretch:116%}}
 .dim{display:block;position:relative;padding-bottom:1.7rem;animation:draw 1.3s var(--ease) 1.8s both}
 .dim i{display:block;width:100%;flex:none;height:11px;background:repeating-linear-gradient(90deg,rgba(240,225,0,.6) 0 1px,transparent 1px 5%) 0 0/100% 5px no-repeat}
@@ -93,6 +93,9 @@ h1 em{font-weight:700}
 .hero.has .vid{transform:scale(var(--vs))}
 .hero::before{background:linear-gradient(90deg,rgba(13,9,25,.9),rgba(13,9,25,.55) 36%,rgba(13,9,25,.06) 66%,transparent),linear-gradient(0deg,rgba(13,9,25,.85),transparent 42%),linear-gradient(180deg,rgba(13,9,25,.6),transparent 22%)}
 }
+@media(min-width:900px){.hb>div{display:flex;align-items:flex-end;justify-content:space-between;gap:2.5rem}.acts{margin-top:0;flex:none;flex-wrap:nowrap}.sub{flex:0 1 46ch}}
+@media(min-width:900px){.hi{align-content:center}}
+@media(min-width:900px) and (max-height:820px){.hi{gap:.9rem}}
 /* site v2: one measured system */
 .svc,.proc,.about{position:relative}
 .svc::after,.proc::after,.about::after{content:"";position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(90deg,rgba(245,243,255,.4) 0 1px,transparent 1px 50px) left top/100% 14px no-repeat,repeating-linear-gradient(90deg,rgba(245,243,255,.2) 0 1px,transparent 1px 10px) left top/100% 7px no-repeat}
