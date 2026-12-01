@@ -68,15 +68,15 @@ h1{margin:1.1rem 0 0;font:500 clamp(2.2rem,min(6.4vw,12.5svh),7rem)/1 var(--head
 h1 em{font-style:normal;color:var(--acc)}
 .ln{display:block;overflow:hidden;padding:.05em 0 .1em}
 .ln>span{display:inline-block;transform:translateY(112%);animation:up 1.2s var(--ease) forwards;animation-delay:calc(.3s + var(--i)*.12s)}
-@keyframes up{to{transform:none}}@keyframes fade{from{opacity:0;transform:translateY(14px)}}@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.dim{display:flex;align-items:center;gap:.8rem;width:min(340px,70%);color:var(--acc);font:600 .66rem/1 var(--sans);letter-spacing:.14em;font-variant-numeric:tabular-nums;animation:draw 1.3s var(--ease) 1.3s both}
-.dim i{flex:1;height:9px;border:solid var(--acc);border-width:0 1px;position:relative}.dim i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--acc)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.dim{color:var(--acc);font:600 .66rem/1 var(--sans);letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.dim i{height:9px;border:solid var(--acc);border-width:0 1px;position:relative}.dim i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--acc)}
 .hb{position:relative}
 .sub{margin:0;max-width:46ch;color:#e6e2f7;font-size:clamp(1rem,1.3vw,1.15rem);animation:fade 1.1s var(--ease) 1.1s both}
 .acts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;animation:fade 1.1s var(--ease) 1.3s both}
 /* hero v2: measured composition */
 /* knobs: --vs final video scale, --vo transform-origin (moves the car into the open right side) */
-.hero{--vs:1.3;--vo:15% 90%}
+.hero{--vs:1.15;--vo:15% 90%}
 .mark,.ld-m{gap:0}
 .hero .vid{filter:brightness(1.12) contrast(1.08) saturate(1.12)}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),rgba(131,77,251,.22);mix-blend-mode:soft-light;opacity:.8}
@@ -97,6 +97,7 @@ h1 em{font-weight:700}
 .svc,.proc,.about{position:relative}
 .svc::after,.proc::after,.about::after{content:"";position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(90deg,rgba(245,243,255,.4) 0 1px,transparent 1px 50px) left top/100% 14px no-repeat,repeating-linear-gradient(90deg,rgba(245,243,255,.2) 0 1px,transparent 1px 10px) left top/100% 7px no-repeat}
 .eb .mm{color:var(--acc);font-variant-numeric:tabular-nums}
+.svc .eb,.proc .eb,.about .eb{text-transform:none;letter-spacing:.02em;font-size:.8rem;font-weight:500}
 /* stats: the warranty claim leads */
 .wrap.sg>div:first-child{grid-column:1/-1}.sg>div:first-child b{color:var(--acc);font-size:clamp(4.5rem,11vw,9rem)}
 @media(max-width:899px){.wrap.sg>div:nth-child(2){border-left:0;padding-left:0}.wrap.sg>div:nth-child(3){border-left:1px solid var(--line);padding-left:1.5rem}}
@@ -276,7 +277,7 @@ footer{padding:4rem 0 1.5rem;background:var(--bg)}
 </div></section>
 
 <section class="chs" id="chs" aria-label="Anatomy of a commission"><div class="stage" data-ch="0">
-  <video class="vid" data-v muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="vid" data-v muted playsinline preload="none" aria-hidden="true"></video>
   <div class="count" aria-hidden="true"><b><span>01</span><span>02</span><span>03</span></b><small>/ 03</small></div>
   <div class="wrap"><div class="plate">
     <div class="ch ch-0"><p class="eb">Insignia</p><h3>Marks, <em>in metal.</em></h3><p>Your insignia crafted in titanium and set into the body at the front and the rear, in the exact finish your guidelines specify.</p></div>
@@ -335,7 +336,7 @@ footer{padding:4rem 0 1.5rem;background:var(--bg)}
 (function(){
 var SRC='assets/videos/video.mp4',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,cl=function(v){return Math.min(1,Math.max(0,v))};
 var vids=document.querySelectorAll('video[data-v]'),hv=vids[0],sv=vids[1],hero=document.querySelector('.hero'),stage=document.querySelector('.stage'),chs=document.getElementById('chs'),hd=document.getElementById('hd'),rb=document.getElementById('rb'),root=document.documentElement,last=-1;
-vids.forEach(function(v){v.muted=true;v.src=SRC;v.load()});
+vids.forEach(function(v){v.muted=true});hv.src=SRC;hv.load();if(!reduce)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){sv.src=SRC;sv.load();o.disconnect()}},{rootMargin:'120% 0px'}).observe(chs);
 hv.addEventListener('playing',function(){hero.classList.add('has')});
 sv.addEventListener('loadeddata',function(){try{sv.currentTime=.01}catch(e){}});
 if(reduce)vids.forEach(function(v){v.pause()});
@@ -364,6 +365,7 @@ function update(){
   tick=false;var vh=innerHeight,y=scrollY,max=root.scrollHeight-vh,pp=max>0?y/max:0,mm=Math.round(pp*1000);
   root.style.setProperty('--p',pp.toFixed(4));
   if(mm!==last){last=mm;rb.textContent=mm>=1000?'1.000 mm':mm+' mm';document.body.classList.toggle('end',mm>=985)}
+  rb.style.opacity=y>120?1:0;
   hd.classList.toggle('s',y>40);
   if(!reduce){
     if(y<vh){hv.style.translate='0 '+(y*.18).toFixed(1)+'px';hp[0].style.translate='0 '+(-y*.12).toFixed(1)+'px';hp[1].style.translate='0 '+(-y*.08).toFixed(1)+'px';hp[2].style.translate='0 '+(-y*.04).toFixed(1)+'px';hiEl.style.opacity=(1-cl(y/(vh*.85))).toFixed(3)}
