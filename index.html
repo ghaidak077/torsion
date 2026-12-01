@@ -447,9 +447,11 @@ new IntersectionObserver(([e])=>{if(e.isIntersecting&&!on){on=true;raf=requestAn
 requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add("on")));})();
 </script>
 
-<!-- GHAIDAK CTA (credit + WhatsApp) -->
-<style>
-/* Ghaidak CTA — scoped to #gx-cta so it doesn't affect the rest of the page */
+<!-- GHAIDAK CTA (isolated in Shadow DOM so page styles can't affect it) -->
+<div id="gx-host"></div>
+<template id="gx-tpl"><style>
+:host{all:initial;display:block}
+:root{--g:#E8B53C;--hi:#F7CB5C;--lo:#D9A22A;--pad:max(24px,calc((100% - 1200px)/2));--e:cubic-bezier(.16,1,.3,1)}
 #gx-cta{--g:#E8B53C;--hi:#F7CB5C;--lo:#D9A22A;--pad:max(24px,calc((100% - 1200px)/2));--e:cubic-bezier(.16,1,.3,1);box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;padding:0 var(--pad);background:#050505;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;margin:0}
 #gx-cta:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 110% at 100% 50%,rgba(232,181,60,.14),transparent 70%),radial-gradient(50% 110% at 0% 100%,rgba(101,78,143,.38),transparent 70%)}
 #gx-cta:after{content:"";position:absolute;inset:0 0 auto;height:1px;z-index:1;background:linear-gradient(90deg,transparent,rgba(232,181,60,.5),transparent)}
@@ -475,8 +477,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add("on")));})(
 @keyframes gx-shine{to{background-position:-150% 0}}
 @media(prefers-reduced-motion:reduce){#gx-cta .t em{animation:none}}
 @media(max-width:759px){#gx-cta .main{flex-direction:column;align-items:stretch;gap:22px;padding:28px 0}#gx-cta .card{width:100%}#gx-cta .foot{flex-wrap:wrap;gap:10px}}
-</style>
-<aside class="gx" id="gx-cta" aria-label="Website credit">
+</style><aside class="gx" id="gx-cta" aria-label="Website credit">
   <canvas class="gx-veil" aria-hidden="true"></canvas>
   <div class="main">
     <p class="t">Need a website that actually sells? <em>Let's build yours.</em></p>
@@ -489,9 +490,11 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add("on")));})(
     <a class="by" href="https://ghaidak.com/?ref=rassim" target="_blank" rel="noopener"><svg class="m" viewBox="0 0 100 50" aria-hidden="true"><path d="M22 27H44A22 22 0 1 1 22 5Z" fill="#654E8F"/><path d="M47 49 71 7 95 49Z" fill="#E8B53C"/></svg>Site by Ghaidak Alosh</a>
     <a class="see" id="see" target="_blank" rel="noopener">See my work ↗</a>
   </div>
-</aside>
+</aside></template>
 <script>
 (function(){
+const root=document.getElementById("gx-host").attachShadow({mode:"open"});
+root.appendChild(document.getElementById("gx-tpl").content.cloneNode(true));
 
 const CONFIG={
   whatsappNumber:"6285221004440", // country code, no +
@@ -500,12 +503,12 @@ const CONFIG={
 };
 
 
-const $=(s)=>document.getElementById("gx-cta").querySelector(s);
+const $=(s)=>root.querySelector(s);
 $("#msg").textContent=CONFIG.message;
 $("#wa").href="https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(CONFIG.message);
 $("#see").href=CONFIG.portfolioUrl;
 /* gx veil: same WebGL shader background as the ghaidak.com hero */
-(()=>{const box=document.getElementById("gx-cta"),cv=$(".gx-veil");if(!box||!cv||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+(()=>{const box=root.getElementById("gx-cta"),cv=$(".gx-veil");if(!box||!cv||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 const gl=cv.getContext("webgl",{antialias:false,alpha:true,powerPreference:"low-power"});if(!gl)return;
 const FS=`#ifdef GL_ES
 precision mediump float;
